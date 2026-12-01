@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cadence Home Technology</title>
+<meta name="description" content="Whole-home networks, multi-room audio and dedicated theaters for homes in Bridgeland and northwest Houston.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a premium local integrator's website, hushed and confident
+   IDEA an architect's section drawing of a two-story home at dusk, one signal line tying the rooms together
+   PICTURE cut-away house: theater, kitchen audio, patio, rack closet, the network as a glowing cyan route
+   COLOUR dusk violet fields (hero, why, contact), warm window light, signal cyan accent; white or night ground between
+   TYPE Urbanist 700 display + Inter text
+   LAYOUT title and calls across the top, scene full width beneath; sections alternate light and violet bands; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#13101d);--ink:light-dark(#1c1930,#ece8f6);--mute:light-dark(#5b5672,#aaa4c2);--panel:light-dark(#f4f2f9,#1d1a2c);--line:light-dark(#e3dfee,#2f2a45);--link:light-dark(#4b39b8,#b3a7ff);--dusk:#2a2446;--dusk2:#352d58;--glow:#f7c9a6;--sig:#4fd6c8;--on:#f3f0fb}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Urbanist,Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,54px);font-weight:700}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:700}
+h3{font-size:21px;font-weight:700}
+p{margin:0}
+a{color:var(--link)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(44px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.dusk{background:var(--dusk);color:var(--on)}
+.dusk a{color:var(--sig)}
+.lead{font-size:18px;max-width:62ch;color:var(--mute)}
+.dusk .lead{color:#cfc8e6}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px max(5vw,16px);background:var(--dusk);color:var(--on)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--on);text-decoration:none}
+.brand b{font-family:Urbanist,sans-serif;font-size:22px;font-weight:800;letter-spacing:-.01em}
+.brand span{font-size:15px;color:#cfc8e6}
+.links{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+.links a{color:#e3def3;text-decoration:none;font-size:15px}
+.links a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;font:600 16px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn.pri{background:var(--sig);color:#10202a}
+.btn.pri:hover{background:#7ee6dc}
+.btn.ghost{color:var(--on);box-shadow:inset 0 0 0 1.5px #6d62a0}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--sig)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--sig);outline-offset:3px}
+.links .btn{min-height:42px;font-size:15px;color:#10202a}
+.hero{padding-top:clamp(28px,4vw,56px);padding-bottom:0}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px 56px;align-items:end}
+.hero-top .lead{margin-top:18px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.scene{margin-top:clamp(24px,3vw,40px);aspect-ratio:2/1;max-height:620px;width:100%}
+.scene svg{display:block;width:100%;height:100%}
+.lbl{font:600 15px Inter,sans-serif;fill:#fff;paint-order:stroke;stroke:#1d1834;stroke-width:5px}
+.flow{stroke-dasharray:10 14;animation:run 2.4s linear infinite}
+@keyframes run{to{stroke-dashoffset:-48}}
+@media (prefers-reduced-motion:reduce){.flow{animation:none}html{scroll-behavior:auto}}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 56px;align-items:end;margin-bottom:40px}
+.pk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{background:var(--panel);border-radius:18px;padding:26px 26px 24px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 18px;align-content:start}
+.card svg{grid-row:span 3;width:52px;height:52px}
+.card p{color:var(--mute)}
+.card ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.card li{padding-left:18px;position:relative;font-size:15px}
+.card li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--link)}
+.addons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.addon{border-top:1px solid var(--line);padding-top:16px}
+.addon b{font-family:Urbanist,sans-serif;font-size:19px}
+.addon p{color:var(--mute);margin-top:4px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;position:relative}
+.steps::before{content:"";position:absolute;left:22px;right:22px;top:22px;height:2px;background:linear-gradient(90deg,var(--link),var(--sig))}
+.steps li{position:relative}
+.dot{width:46px;height:46px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 2px var(--link);display:grid;place-items:center;font:700 18px Urbanist,sans-serif;color:var(--link);margin-bottom:18px;position:relative}
+.steps h3{margin-bottom:6px}
+.steps p{color:var(--mute)}
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 64px;align-items:start}
+.why .lead{margin-top:18px}
+.pts{display:grid;gap:16px}
+.pt{background:var(--dusk2);border-radius:16px;padding:20px 22px;display:grid;grid-template-columns:40px minmax(0,1fr);gap:2px 16px}
+.pt svg{grid-row:span 2;width:40px;height:40px}
+.pt b{font-family:Urbanist,sans-serif;font-size:19px}
+.pt p{color:#cfc8e6;font-size:15px}
+.prewire{margin-top:28px;padding-top:20px;border-top:1px solid #4a4174;color:#e3def3}
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px 64px}
+.about .lead{margin-top:18px}
+.ref{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.ref li{padding:12px 16px;background:var(--panel);border-radius:12px}
+.area{background:var(--panel);border-radius:18px;padding:28px}
+.area h3{margin-bottom:10px}
+.area p{color:var(--mute)}
+.towns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.towns span{padding:6px 14px;border-radius:999px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);font-size:15px}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px 64px;align-items:start}
+.contact .lead{margin-top:18px}
+.mail{margin-top:22px;font-size:17px}
+form{background:var(--dusk2);border-radius:20px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.f{display:grid;gap:6px}
+.f.full{grid-column:1/-1}
+label,legend{font-size:15px;font-weight:500;color:#e3def3}
+input,textarea{font:16px Inter,sans-serif;color:#fff;background:#221c3d;border:1.5px solid #5a5088;border-radius:10px;padding:11px 12px;min-height:46px;width:100%}
+textarea{min-height:110px;resize:vertical}
+fieldset{border:0;margin:0;padding:0;grid-column:1/-1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;background:#221c3d;border:1.5px solid #5a5088;cursor:pointer;font-weight:500}
+.chips input{width:18px;height:18px;min-height:0;accent-color:var(--sig);margin:0}
+.chips label:has(input:checked){border-color:var(--sig)}
+form .btn{grid-column:1/-1;justify-self:start}
+.msg{grid-column:1/-1;color:#d9fbf7;font-size:15px}
+footer{padding:28px max(5vw,16px);background:#1d1834;color:#bdb6d6;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:wrap}
+@media (max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps::before{display:none}}
+@media (max-width:760px){.hero-top,.head,.why,.about,.contact{grid-template-columns:minmax(0,1fr)}.ctas{justify-content:flex-start}.pk,.addons{grid-template-columns:minmax(0,1fr)}.links a:not(.btn){display:none}}
+@media (max-width:600px){.lbl{display:none}.steps{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr)}.brand span{display:none}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <a class="brand" href="#top" aria-label="Cadence Home Technology home">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#3d3468"/><rect x="7" y="14" width="3.5" height="10" rx="1.75" fill="#4fd6c8"/><rect x="12.5" y="9" width="3.5" height="16" rx="1.75" fill="#4fd6c8"/><rect x="18" y="12" width="3.5" height="12" rx="1.75" fill="#f7c9a6"/><rect x="23.5" y="7" width="3.5" height="20" rx="1.75" fill="#4fd6c8"/></svg>
+    <b>Cadence</b><span>Home Technology</span>
+  </a>
+  <div class="links">
+    <a href="#services">Services</a>
+    <a href="#process">How it works</a>
+    <a href="#about">About</a>
+    <a class="btn pri" href="#contact">Book a consult</a>
+  </div>
+</nav>
+
+<header class="band dusk hero" id="top">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <h1>Network, audio and theater, designed as one system.</h1>
+        <p class="lead">Cadence Home Technology designs and installs whole-home networks, multi-room audio and dedicated theaters for homes in Bridgeland and northwest Houston.</p>
+      </div>
+      <div class="ctas">
+        <a class="btn pri" href="#contact">Book a design consult</a>
+        <a class="btn ghost" href="#services">See packages</a>
+      </div>
+    </div>
+    <div class="scene">
+      <svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Cut-away drawing of a two-story home at dusk: a theater upstairs, kitchen audio and a living room downstairs, a covered patio, and a network rack, all joined by one glowing network line.">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2446"/><stop offset=".6" stop-color="#43386b"/><stop offset="1" stop-color="#6e557f"/></linearGradient>
+          <linearGradient id="warm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3c9"/><stop offset="1" stop-color="#eeb08a"/></linearGradient>
+          <linearGradient id="dim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3160"/><stop offset="1" stop-color="#2a2447"/></linearGradient>
+          <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2fffd"/><stop offset="1" stop-color="#86e9df"/></linearGradient>
+          <linearGradient id="beam" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#e9fffb" stop-opacity=".05"/><stop offset="1" stop-color="#e9fffb" stop-opacity=".28"/></linearGradient>
+        </defs>
+        <rect width="1200" height="600" fill="url(#sky)"/>
+        <g id="stars" fill="#fff"></g>
+        <circle cx="1090" cy="86" r="26" fill="#f4ecff" opacity=".9"/>
+        <circle cx="1101" cy="80" r="24" fill="#2f2851" opacity=".55"/>
+        <path d="M0 560 C150 520 300 545 460 528 S820 520 960 534 S1130 522 1200 530 V600 H0Z" fill="#4c3f70" opacity=".8"/>
+        <g fill="#211b3b"><circle cx="1110" cy="470" r="62"/><circle cx="1160" cy="430" r="54"/><circle cx="1070" cy="510" r="44"/><rect x="1120" y="470" width="14" height="110"/><circle cx="52" cy="500" r="40"/><circle cx="82" cy="470" r="34"/><rect x="60" y="500" width="10" height="80"/></g>
+        <rect x="0" y="578" width="1200" height="22" fill="#1b1631"/>
+        <!-- patio cover -->
+        <rect x="104" y="378" width="196" height="16" fill="#1f1a35"/>
+        <rect x="112" y="394" width="10" height="186" fill="#1f1a35"/>
+        <rect x="122" y="394" width="168" height="186" fill="#f1b994" opacity=".14"/>
+        <!-- house shell -->
+        <polygon points="262,218 650,92 1038,218" fill="#1f1a35"/>
+        <polyline points="262,218 650,92 1038,218" fill="none" stroke="#5c4f8c" stroke-width="3"/>
+        <rect x="290" y="218" width="740" height="362" fill="#1f1a35"/>
+        <!-- rooms -->
+        <rect x="302" y="230" width="256" height="158" fill="url(#warm)"/>
+        <rect x="572" y="230" width="446" height="158" fill="url(#dim)"/>
+        <rect x="302" y="404" width="256" height="174" fill="url(#warm)"/>
+        <rect x="572" y="404" width="226" height="174" fill="url(#warm)"/>
+        <rect x="812" y="404" width="206" height="174" fill="#262043"/>
+        <!-- bedroom -->
+        <rect x="324" y="350" width="150" height="30" rx="6" fill="#c98a6a"/><rect x="324" y="326" width="12" height="54" rx="4" fill="#9c6650"/><rect x="336" y="342" width="40" height="12" rx="5" fill="#fff4ea"/>
+        <rect x="480" y="282" width="64" height="38" rx="3" fill="#2a2447"/><rect x="484" y="286" width="56" height="30" fill="#5f8fa5" opacity=".7"/>
+        <!-- theater -->
+        <polygon points="1004,246 846,260 846,368" fill="url(#beam)"/>
+        <rect x="598" y="252" width="248" height="118" fill="url(#scr)"/>
+        <g fill="#5a4f86" opacity=".7"><rect x="606" y="300" width="18" height="40" rx="3"/><rect x="712" y="300" width="18" height="40" rx="3"/><rect x="818" y="300" width="18" height="40" rx="3"/></g>
+        <rect x="996" y="240" width="16" height="12" rx="2" fill="#15122a"/>
+        <g fill="#191530"><rect x="884" y="344" width="110" height="34" rx="10"/><rect x="900" y="318" width="18" height="40" rx="6"/><rect x="936" y="318" width="18" height="40" rx="6"/><rect x="972" y="318" width="18" height="40" rx="6"/></g>
+        <g fill="#7b6fb0"><circle cx="680" cy="236" r="5"/><circle cx="900" cy="236" r="5"/></g>
+        <!-- living -->
+        <rect x="318" y="540" width="146" height="30" rx="10" fill="#7a4e46"/><rect x="318" y="526" width="20" height="44" rx="8" fill="#6a4139"/>
+        <rect x="474" y="462" width="72" height="44" rx="3" fill="#2a2447"/><rect x="478" y="466" width="64" height="36" fill="#6ea0b4" opacity=".75"/><rect x="480" y="512" width="60" height="8" rx="4" fill="#2a2447"/>
+        <!-- kitchen -->
+        <rect x="600" y="540" width="170" height="38" rx="4" fill="#5b4a6e"/><rect x="600" y="534" width="170" height="8" rx="3" fill="#efe6f5"/>
+        <g stroke="#8a6d6f" stroke-width="2"><line x1="650" y1="404" x2="650" y2="470"/><line x1="720" y1="404" x2="720" y2="470"/></g>
+        <g fill="#fff3d6"><circle cx="650" cy="476" r="8"/><circle cx="720" cy="476" r="8"/></g>
+        <g fill="#6b5a8a"><circle cx="612" cy="410" r="6"/><circle cx="760" cy="410" r="6"/></g>
+        <g fill="none" stroke="#8a64b8" stroke-width="2" opacity=".75"><path d="M598 424 Q612 434 626 424"/><path d="M592 438 Q612 452 632 438"/><path d="M746 424 Q760 434 774 424"/><path d="M740 438 Q760 452 780 438"/></g>
+        <!-- rack closet -->
+        <rect x="882" y="440" width="84" height="138" rx="4" fill="#15122a"/>
+        <g fill="#2b2550"><rect x="890" y="452" width="68" height="16" rx="2"/><rect x="890" y="474" width="68" height="16" rx="2"/><rect x="890" y="496" width="68" height="16" rx="2"/><rect x="890" y="540" width="68" height="30" rx="2"/></g>
+        <g fill="#4fd6c8"><circle cx="898" cy="460" r="2.5"/><circle cx="906" cy="460" r="2.5"/><circle cx="898" cy="482" r="2.5"/><circle cx="906" cy="482" r="2.5"/><circle cx="914" cy="482" r="2.5"/><circle cx="898" cy="504" r="2.5"/></g>
+        <circle cx="900" cy="555" r="3" fill="#f7c9a6"/>
+        <!-- patio -->
+        <rect x="168" y="402" width="88" height="50" rx="3" fill="#2a2447"/><rect x="172" y="406" width="80" height="42" fill="#6ea0b4" opacity=".75"/>
+        <g fill="#2a2447"><rect x="150" y="548" width="44" height="24" rx="6"/><rect x="150" y="530" width="10" height="42" rx="4"/><rect x="226" y="548" width="44" height="24" rx="6"/><rect x="260" y="530" width="10" height="42" rx="4"/></g>
+        <!-- network: glow + flowing line -->
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M924 440 V412 H300 M520 412 V462 M300 412 V394 H140 M1010 412 V232 H316 M512 232 V282 M760 232 V252" stroke="#4fd6c8" stroke-opacity=".22" stroke-width="10"/>
+          <path class="flow" d="M924 440 V412 H300 M520 412 V462 M300 412 V394 H140 M1010 412 V232 H316 M512 232 V282 M760 232 V252" stroke="#4fd6c8" stroke-width="3"/>
+        </g>
+        <g fill="#eafffc" stroke="#4fd6c8" stroke-width="3"><circle cx="420" cy="412" r="7"/><circle cx="660" cy="232" r="7"/><circle cx="210" cy="394" r="7"/></g>
+        <text class="lbl" x="940" y="282" text-anchor="middle">Theater</text>
+        <text class="lbl" x="686" y="512" text-anchor="middle">Whole-home audio</text>
+        <text class="lbl" x="212" y="500" text-anchor="middle">Patio AV</text>
+        <text class="lbl" x="984" y="430" text-anchor="middle">Network core</text>
+        <text class="lbl" x="430" y="300" text-anchor="middle">Wired Wi-Fi</text>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="services">
+  <div class="wrap">
+    <div class="head">
+      <h2>Start with the network. Add the rooms you care about.</h2>
+      <p class="lead">Six packages with a clear scope, sized to your home. Every project begins with a design consult, and every system is built on the network underneath it.</p>
+    </div>
+    <div class="pk" id="pk"></div>
+    <div class="addons">
+      <div class="addon"><b>Care Plan</b><p>Remote monitoring, firmware updates, an annual tune-up and priority service, so small problems get fixed before you notice them.</p></div>
+      <div class="addon"><b>Power resilience</b><p>Battery backup sized for your network and key gear, so you stay online through an outage until your generator takes over.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="process" style="background:var(--panel)">
+  <div class="wrap">
+    <div class="head">
+      <h2>One plan, one fixed price, one team.</h2>
+      <p class="lead">No hourly surprises. You see the full design and price before any work starts.</p>
+    </div>
+    <ol class="steps">
+      <li><div class="dot">1</div><h3>Design consult</h3><p>We walk your home, learn how you use each room and test your Wi-Fi coverage. The consult fee is credited to your project.</p></li>
+      <li><div class="dot">2</div><h3>Proposal</h3><p>A system design with good, better and best options, the equipment list and a fixed price.</p></li>
+      <li><div class="dot">3</div><h3>Install</h3><p>Clean, concealed and labeled work, finished with a handoff sheet that explains what you have and how to use it.</p></li>
+      <li><div class="dot">4</div><h3>Care</h3><p>Optional ongoing support: we watch the network remotely and come back once a year to keep everything tuned.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band dusk">
+  <div class="wrap why">
+    <div>
+      <h2>Great AV fails on bad Wi-Fi, so we design the network first.</h2>
+      <p class="lead">Every stream, speaker and screen depends on it. Cadence is led by a network engineer, so the backbone is planned before the rooms, and the rooms just work.</p>
+      <p class="prewire"><b>Still building?</b> Talk to us before drywall. Running wire and conduit now costs a fraction of retrofitting later, and we can coordinate with your builder where they allow it.</p>
+    </div>
+    <div class="pts">
+      <div class="pt"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="10" width="28" height="9" rx="2" fill="none" stroke="#4fd6c8" stroke-width="2.5"/><rect x="6" y="22" width="28" height="9" rx="2" fill="none" stroke="#4fd6c8" stroke-width="2.5"/><circle cx="11" cy="14.5" r="1.6" fill="#f7c9a6"/><circle cx="11" cy="26.5" r="1.6" fill="#f7c9a6"/></svg><b>Wired where it matters</b><p>TVs, offices, game rooms and access points get a cable, not a guess.</p></div>
+      <div class="pt"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 17a17 17 0 0 1 24 0M12 22a11 11 0 0 1 16 0M16 27a5 5 0 0 1 8 0" fill="none" stroke="#4fd6c8" stroke-width="2.5" stroke-linecap="round"/><circle cx="20" cy="31" r="2" fill="#f7c9a6"/></svg><b>Wi-Fi planned for your floor plan</b><p>Ceiling access points placed for two-story homes and covered patios, with separate networks for guests and smart devices.</p></div>
+      <div class="pt"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="12" width="22" height="16" rx="3" fill="none" stroke="#4fd6c8" stroke-width="2.5"/><rect x="30" y="17" width="3" height="6" rx="1" fill="#4fd6c8"/><path d="M20 15l-4 6h5l-2 5 5-7h-5z" fill="#f7c9a6"/></svg><b>Online through outages</b><p>Battery backup on the network core bridges the gap until a standby generator starts.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap about">
+    <div>
+      <h2>Local, network-first, and here after the install.</h2>
+      <p class="lead">Cadence Home Technology is a small integrator based in northwest Houston. The same team designs your system, installs it and supports it afterward, so nothing gets lost between a salesperson and a crew.</p>
+      <ul class="ref">
+        <li>Fixed-price proposals with the full equipment list</li>
+        <li>Clean, concealed and labeled installs</li>
+        <li>Systems built on proven platforms like Sonos and UniFi</li>
+        <li>Support from the people who built your system</li>
+      </ul>
+    </div>
+    <div class="area">
+      <h3>Where we work</h3>
+      <p>We focus on a small area so we can respond quickly and come back when you need us.</p>
+      <div class="towns"><span>Bridgeland</span><span>Cypress</span><span>Towne Lake</span><span>Fairfield</span><span>Northwest Houston</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band dusk" id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2>Book a design consult.</h2>
+      <p class="lead">Tell us a little about your home and what you want it to do. We'll reply to set up a walkthrough.</p>
+      <p class="mail">Prefer email? <a href="mailto:hello@cadencehometech.com">hello@cadencehometech.com</a></p>
+    </div>
+    <form id="f" novalidate>
+      <div class="f"><label for="nm">Name</label><input id="nm" name="name" autocomplete="name" required></div>
+      <div class="f"><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="email" required></div>
+      <div class="f"><label for="ph">Phone</label><input id="ph" name="phone" type="tel" autocomplete="tel"></div>
+      <div class="f"><label for="hd">Neighborhood</label><input id="hd" name="neighborhood" placeholder="e.g. Bridgeland, Parkland Village"></div>
+      <fieldset><legend>Interested in</legend>
+        <div class="chips" id="chips"></div>
+      </fieldset>
+      <div class="f full"><label for="ms">Anything else?</label><textarea id="ms" name="message" placeholder="New build or existing home, rooms you're thinking about, timing"></textarea></div>
+      <button class="btn pri" type="submit">Request a consult</button>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Cadence Home Technology, a DBA of ILO Innovations LLC</span>
+    <span>Bridgeland and northwest Houston · <a href="mailto:hello@cadencehometech.com" style="color:#4fd6c8">hello@cadencehometech.com</a></span>
+  </div>
+</footer>
+
+<script>
+{
+  const ic = {
+    net:'<rect x="8" y="30" width="36" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="15" cy="36" r="2" fill="currentColor"/><path d="M14 22a17 17 0 0 1 24 0M19 26a9 9 0 0 1 14 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>',
+    aud:'<circle cx="26" cy="26" r="16" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="26" cy="26" r="7" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="26" cy="26" r="2" fill="currentColor"/>',
+    med:'<rect x="6" y="12" width="40" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M18 42h16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M10 40v-4M42 40v-4" stroke="currentColor" stroke-width="2.5"/>',
+    thr:'<rect x="8" y="8" width="36" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M10 40h32M14 34h24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>',
+    out:'<path d="M6 18 26 8l20 10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><rect x="14" y="20" width="24" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M10 18v26M42 18v26" stroke="currentColor" stroke-width="2.5"/>',
+    pre:'<rect x="8" y="8" width="36" height="36" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M8 24h18V8M26 24v20" stroke="currentColor" stroke-width="2.5"/><circle cx="36" cy="16" r="3" fill="currentColor"/><circle cx="16" cy="34" r="3" fill="currentColor"/>'
+  };
+  const pk = [
+    ['net','Connected Home Foundation','The network everything else runs on.',['Gateway, PoE switch and ceiling access points','Wired drops to TVs, offices and game rooms','Separate networks for guests and smart devices']],
+    ['aud','Whole-Home Audio','Music in every room you choose, from one app.',['Sonos Amps driving in-ceiling speakers','Kitchen, dining, baths, game room and patio','Soundbars for living rooms and bedrooms']],
+    ['med','Media Room','A TV-based room that sounds like a theater.',['Dolby Atmos surround sound','In-wall and in-ceiling speakers','Equipment rack with all wiring concealed']],
+    ['thr','Dedicated Theater','A room built for film.',['Projector and acoustically transparent screen','Speakers behind the screen, 7.1.2 and up','Lighting control and acoustic treatment']],
+    ['out','Outdoor Living','Your covered patio, finished.',['Outdoor-rated TV, mounted and concealed','Patio speakers on their own zone','Outdoor access point for full coverage']],
+    ['pre','Pre-Drywall Design','Still building? Plan it before the walls close.',['Plan review and walkthrough with you','Every drop marked: Wi-Fi, speakers, TVs, conduit','Coordination with your builder where allowed']]
+  ];
+  document.getElementById('pk').innerHTML = pk.map(([i,t,d,l]) =>
+    `<article class="card"><svg viewBox="0 0 52 52" style="color:var(--link)" aria-hidden="true">${ic[i]}</svg><h3>${t}</h3><p>${d}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+
+  const opts = ['Network and Wi-Fi','Whole-home audio','Media room','Dedicated theater','Patio AV','Pre-drywall design'];
+  document.getElementById('chips').innerHTML = opts.map((o,n)=>`<label for="c${n}"><input type="checkbox" id="c${n}" name="interest" value="${o}">${o}</label>`).join('');
+
+  const g = document.getElementById('stars');
+  let s = 7;
+  const r = () => (s = s * 16807 % 2147483647) / 2147483647;
+  let h = '';
+  for (let n = 0; n < 60; n++) { const x = r()*1200, y = r()*200; if (x > 240 && x < 1060 && y > 80) continue; h += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(r()*1.3+.4).toFixed(1)}" opacity="${(r()*.6+.3).toFixed(2)}"/>`; }
+  g.innerHTML = h;
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  const f = document.getElementById('f'), msg = document.getElementById('msg');
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const d = new FormData(f);
+    if (!d.get('name') || !d.get('email')) { msg.textContent = 'Please add your name and email so we can reach you.'; return; }
+    const body = [`Name: ${d.get('name')}`,`Email: ${d.get('email')}`,`Phone: ${d.get('phone')||''}`,`Neighborhood: ${d.get('neighborhood')||''}`,`Interested in: ${d.getAll('interest').join(', ')}`,'',d.get('message')||''].join('\n');
+    const url = 'mailto:hello@cadencehometech.com?subject=' + encodeURIComponent('Design consult request') + '&body=' + encodeURIComponent(body);
+    try { window.location.href = url; } catch (err) {}
+    msg.textContent = 'Opening your email app with your request filled in. If nothing opens, email hello@cadencehometech.com.';
+  });
+}
+</script>
+</body>
+</html>
