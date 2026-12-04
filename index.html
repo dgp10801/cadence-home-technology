@@ -108,6 +108,9 @@ fieldset{border:0;margin:0;padding:0;grid-column:1/-1}
 .chips label:has(input:checked){border-color:var(--sig)}
 form .btn{grid-column:1/-1;justify-self:start}
 .msg{grid-column:1/-1;color:#d9fbf7;font-size:15px}
+.msg.err{color:#ffd1c4}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+form .btn[disabled]{opacity:.6;cursor:wait}
 footer{padding:28px max(5vw,16px);background:#1d1834;color:#bdb6d6;font-size:15px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:wrap}
 @media (max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps::before{display:none}}
@@ -294,6 +297,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:
       <fieldset><legend>Interested in</legend>
         <div class="chips" id="chips"></div>
       </fieldset>
+      <div class="hp" aria-hidden="true"><label for="ws">Website</label><input id="ws" name="website" tabindex="-1" autocomplete="off"></div>
       <div class="f full"><label for="ms">Anything else?</label><textarea id="ms" name="message" placeholder="New build or existing home, rooms you're thinking about, timing"></textarea></div>
       <button class="btn pri" type="submit">Request a consult</button>
       <p class="msg" id="msg" role="status" aria-live="polite"></p>
@@ -342,14 +346,35 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:
   document.getElementById('yr').textContent = new Date().getFullYear();
 
   const f = document.getElementById('f'), msg = document.getElementById('msg');
-  f.addEventListener('submit', e => {
+  const btn = f.querySelector('button[type=submit]');
+  const started = Date.now();
+  const say = (text, bad) => { msg.textContent = text; msg.classList.toggle('err', !!bad); };
+  f.addEventListener('submit', async e => {
     e.preventDefault();
     const d = new FormData(f);
-    if (!d.get('name') || !d.get('email')) { msg.textContent = 'Please add your name and email so we can reach you.'; return; }
-    const body = [`Name: ${d.get('name')}`,`Email: ${d.get('email')}`,`Phone: ${d.get('phone')||''}`,`Neighborhood: ${d.get('neighborhood')||''}`,`Interested in: ${d.getAll('interest').join(', ')}`,'',d.get('message')||''].join('\n');
-    const url = 'mailto:hello@cadencehometech.com?subject=' + encodeURIComponent('Design consult request') + '&body=' + encodeURIComponent(body);
-    try { window.location.href = url; } catch (err) {}
-    msg.textContent = 'Opening your email app with your request filled in. If nothing opens, email hello@cadencehometech.com.';
+    const name = (d.get('name') || '').trim(), email = (d.get('email') || '').trim();
+    if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { say('Please add your name and a valid email so we can reach you.', true); return; }
+    const payload = {
+      name, email,
+      phone: d.get('phone') || '',
+      neighborhood: d.get('neighborhood') || '',
+      interests: d.getAll('interest'),
+      message: d.get('message') || '',
+      website: d.get('website') || '',
+      t: started
+    };
+    btn.disabled = true; btn.textContent = 'Sending…'; say('');
+    try {
+      const res = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok || !out.ok) throw new Error(out.error || 'Send failed');
+      f.reset();
+      say(`Thanks, ${name.split(' ')[0]}. Your request is in, and we'll reply by email to set up a walkthrough.`);
+    } catch (err) {
+      say('Sorry, your request did not go through. Please email hello@cadencehometech.com and we will get right back to you.', true);
+    } finally {
+      btn.disabled = false; btn.textContent = 'Request a consult';
+    }
   });
 }
 </script>
