@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cadence Home Technology</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Whole-home networks, multi-room audio and dedicated theaters for homes in Bridgeland and northwest Houston.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,8 +36,9 @@ a{color:var(--link)}
 .dusk .lead{color:#cfc8e6}
 nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px max(5vw,16px);background:var(--dusk);color:var(--on)}
 .brand{display:flex;align-items:center;gap:10px;color:var(--on);text-decoration:none}
-.brand b{font-family:Urbanist,sans-serif;font-size:22px;font-weight:800;letter-spacing:-.01em}
-.brand span{font-size:15px;color:#cfc8e6}
+.brand .wm{display:flex;flex-direction:column;align-items:center;gap:4px}
+.brand b{font-family:Urbanist,sans-serif;font-size:20px;font-weight:700;line-height:1;letter-spacing:.16em;margin-right:-.16em}
+.brand .wm span{font-size:11px;font-weight:600;letter-spacing:.28em;margin-right:-.28em;color:#cfc8e6}
 .links{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
 .links a{color:#e3def3;text-decoration:none;font-size:15px}
 .links a:hover{color:#fff}
@@ -115,15 +117,15 @@ footer{padding:28px max(5vw,16px);background:#1d1834;color:#bdb6d6;font-size:15p
 footer .wrap{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:wrap}
 @media (max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps::before{display:none}}
 @media (max-width:760px){.hero-top,.head,.why,.about,.contact{grid-template-columns:minmax(0,1fr)}.ctas{justify-content:flex-start}.pk,.addons{grid-template-columns:minmax(0,1fr)}.links a:not(.btn){display:none}}
-@media (max-width:600px){.lbl{display:none}.steps{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr)}.brand span{display:none}}
+@media (max-width:600px){.lbl{display:none}.steps{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr)}.brand .wm span{display:none}}
 </style>
 </head>
 <body>
 
 <nav aria-label="Main">
   <a class="brand" href="#top" aria-label="Cadence Home Technology home">
-    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#3d3468"/><rect x="7" y="14" width="3.5" height="10" rx="1.75" fill="#4fd6c8"/><rect x="12.5" y="9" width="3.5" height="16" rx="1.75" fill="#4fd6c8"/><rect x="18" y="12" width="3.5" height="12" rx="1.75" fill="#f7c9a6"/><rect x="23.5" y="7" width="3.5" height="20" rx="1.75" fill="#4fd6c8"/></svg>
-    <b>Cadence</b><span>Home Technology</span>
+    <svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><path d="M35.49 14.36A15 15 0 1 0 35.49 33.64" fill="none" stroke="#4fd6c8" stroke-width="6" stroke-linecap="round"/><circle cx="36" cy="24" r="3.4" fill="#f7c9a6"/></svg>
+    <span class="wm"><b>CADENCE</b><span>HOME TECHNOLOGY</span></span>
   </a>
   <div class="links">
     <a href="#services">Services</a>
