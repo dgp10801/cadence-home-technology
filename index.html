@@ -87,6 +87,12 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-
 .prewire{margin-top:28px;padding-top:20px;border-top:1px solid #4a4174;color:#e3def3}
 .about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px 64px}
 .about .lead{margin-top:18px}
+.about .story{margin-top:14px;max-width:62ch;color:var(--mute)}
+.team{display:grid;gap:16px;margin-bottom:32px}
+.person{display:flex;align-items:center;gap:14px}
+.person .av{flex:none;width:56px;height:56px;border-radius:50%;background:#2a2446;color:#f3f0fb;display:grid;place-items:center;font-family:Urbanist,sans-serif;font-weight:700;font-size:18px;letter-spacing:.06em}
+.person b{display:block;font-family:Urbanist,sans-serif;font-size:19px}
+.person div span{font-size:15px;color:var(--mute)}
 .ref{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:10px}
 .ref li{padding:12px 16px;background:var(--panel);border-radius:12px}
 .area{background:var(--panel);border-radius:18px;padding:28px}
@@ -267,19 +273,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:
 <section class="band" id="about">
   <div class="wrap about">
     <div>
-      <h2>Local, network-first, and here after the install.</h2>
-      <p class="lead">Cadence Home Technology is a small integrator based in northwest Houston. The same team designs your system, installs it and supports it afterward, so nothing gets lost between a salesperson and a crew.</p>
+      <h2>Locally owned. Built by neighbors.</h2>
+      <p class="lead">Cadence Home Technology is a family business run by Daniel and Jordan Poku, right here in Bridgeland. The same people design your system, install it and support it afterward, so nothing gets lost between a salesperson and a crew.</p>
+      <p class="story">Daniel has spent 17 years in technology, from university IT and network engineering (he earned his CCNA in 2009) to designing cloud and AI systems for large enterprises, and he has been building audio and video systems just as long. That mix is the point: great sound and video depend on a network built to carry them, so we design both together.</p>
+      <p class="story">Jordan brings a background in nursing and human development, and it shapes how we work with every family. We listen first, explain things in plain language, and design around how you actually live, not around a spec sheet.</p>
       <ul class="ref">
         <li>Fixed-price proposals with the full equipment list</li>
         <li>Clean, concealed and labeled installs</li>
         <li>Systems built on proven platforms like Sonos and UniFi</li>
-        <li>Support from the people who built your system</li>
+        <li>Locally owned and fully insured</li>
       </ul>
     </div>
-    <div class="area">
-      <h3>Where we work</h3>
-      <p>We focus on a small area so we can respond quickly and come back when you need us.</p>
-      <div class="towns"><span>Bridgeland</span><span>Cypress</span><span>Towne Lake</span><span>Fairfield</span><span>Northwest Houston</span></div>
+    <div>
+      <div class="team">
+        <div class="person"><span class="av" aria-hidden="true">DP</span><div><b>Daniel Poku</b><span>System design, networks and installation</span></div></div>
+        <div class="person"><span class="av" aria-hidden="true">JP</span><div><b>Jordan Poku</b><span>Walkthroughs, scheduling and client care</span></div></div>
+      </div>
+      <div class="area">
+        <h3>Where we work</h3>
+        <p>We focus on a small area so we can respond quickly and come back when you need us.</p>
+        <div class="towns"><span>Bridgeland</span><span>Cypress</span><span>Towne Lake</span><span>Fairfield</span><span>Katy</span><span>Northwest Houston</span></div>
+      </div>
     </div>
   </div>
 </section>
