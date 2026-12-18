@@ -6,6 +6,14 @@
 <title>Cadence Home Technology</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Whole-home networks, multi-room audio and dedicated theaters for homes in Bridgeland and northwest Houston.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cadence Home Technology">
+<meta property="og:description" content="Whole-home networks, multi-room audio and dedicated theaters for homes in Bridgeland and northwest Houston.">
+<meta property="og:url" content="https://cadencehometech.com/">
+<meta property="og:image" content="https://cadencehometech.com/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -60,6 +68,13 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-
 @keyframes run{to{stroke-dashoffset:-48}}
 @media (prefers-reduced-motion:reduce){.flow{animation:none}html{scroll-behavior:auto}}
 .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 56px;align-items:end;margin-bottom:40px}
+.film{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:20px;background:#0d0b18}
+.shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:18px}
+.shots figure{margin:0}
+.shots img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
+.shots figcaption{margin-top:10px;font-size:15px;line-height:1.45;color:var(--mute)}
+.shots b{display:block;font-family:Urbanist,sans-serif;font-size:18px;line-height:1.3;color:var(--ink)}
+.fine{margin-top:18px;font-size:14px;color:var(--mute)}
 .pk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .card{background:var(--panel);border-radius:18px;padding:26px 26px 24px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 18px;align-content:start}
 .card svg{grid-row:span 3;width:52px;height:52px}
@@ -121,7 +136,7 @@ form .btn{grid-column:1/-1;justify-self:start}
 form .btn[disabled]{opacity:.6;cursor:wait}
 footer{padding:28px max(5vw,16px);background:#1d1834;color:#bdb6d6;font-size:15px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:wrap}
-@media (max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps::before{display:none}}
+@media (max-width:900px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps::before{display:none}}
 @media (max-width:760px){.hero-top,.head,.why,.about,.contact{grid-template-columns:minmax(0,1fr)}.ctas{justify-content:flex-start}.pk,.addons{grid-template-columns:minmax(0,1fr)}.links a:not(.btn){display:none}}
 @media (max-width:600px){.lbl{display:none}.steps{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr)}.brand .wm span{display:none}}
 </style>
@@ -134,6 +149,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:
     <span class="wm"><b>CADENCE</b><span>HOME TECHNOLOGY</span></span>
   </a>
   <div class="links">
+    <a href="#gallery">Gallery</a>
     <a href="#services">Services</a>
     <a href="#process">How it works</a>
     <a href="#about">About</a>
@@ -225,6 +241,25 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:
     </div>
   </div>
 </header>
+
+<section class="band" id="gallery" style="background:var(--panel)">
+  <div class="wrap">
+    <div class="head">
+      <h2>Every room, working as one system.</h2>
+      <p class="lead">A dedicated theater, speakers that disappear into walls and ceilings, and music that follows you out to the patio.</p>
+    </div>
+    <video class="film" id="film" width="1280" height="720" poster="img/gallery-theater.jpg" muted loop playsinline controls preload="none" aria-label="Silent 16-second tour: the theater, in-wall and ceiling speakers, the living room TV and the patio.">
+      <source src="video/cadence-gallery.mp4" type="video/mp4">
+    </video>
+    <div class="shots">
+      <figure><img src="img/gallery-projector.jpg" width="960" height="720" loading="lazy" alt="Black projector mounted to the ceiling with its lens lit"><figcaption><b>Theater</b>Ceiling-mounted projector</figcaption></figure>
+      <figure><img src="img/gallery-dining.jpg" width="960" height="720" loading="lazy" alt="Navy dining room wall with two in-wall speakers above crystal pendant lights"><figcaption><b>Dining room</b>In-wall speakers that blend into the paint</figcaption></figure>
+      <figure><img src="img/gallery-tv.jpg" width="960" height="720" loading="lazy" alt="Large TV mounted flat on a dark slatted wall"><figcaption><b>Living room</b>TV mounted on a slatted feature wall</figcaption></figure>
+      <figure><img src="img/gallery-patio.jpg" width="960" height="720" loading="lazy" alt="Covered patio ceiling with a large fan and flush round speakers"><figcaption><b>Patio</b>Speakers set flush in the ceiling</figcaption></figure>
+    </div>
+    <p class="fine">Screen images are simulated.</p>
+  </div>
+</section>
 
 <section class="band" id="services">
   <div class="wrap">
@@ -329,6 +364,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:
 </footer>
 
 <script>
+{
+  // Play the gallery video only while it is on screen, and never for visitors who prefer reduced motion
+  const film = document.getElementById('film');
+  if (film && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    let byUs = false, stopped = false;
+    film.addEventListener('pause', () => { if (!byUs) stopped = true; byUs = false; });
+    film.addEventListener('play', () => { stopped = false; });
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !stopped) film.play().catch(() => {});
+      else if (!e.isIntersecting && !film.paused) { byUs = true; film.pause(); }
+    }, { threshold: .35 }).observe(film);
+  }
+}
 {
   const ic = {
     net:'<rect x="8" y="30" width="36" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="15" cy="36" r="2" fill="currentColor"/><path d="M14 22a17 17 0 0 1 24 0M19 26a9 9 0 0 1 14 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>',
