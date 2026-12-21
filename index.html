@@ -82,7 +82,7 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-
 .card ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px}
 .card li{padding-left:18px;position:relative;font-size:15px}
 .card li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--link)}
-.addons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.addons{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:18px}
 .addon{border-top:1px solid var(--line);padding-top:16px}
 .addon b{font-family:Urbanist,sans-serif;font-size:19px}
 .addon p{color:var(--mute);margin-top:4px}
@@ -269,7 +269,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:
     </div>
     <div class="pk" id="pk"></div>
     <div class="addons">
-      <div class="addon"><b>Care Plan</b><p>Remote monitoring, firmware updates, an annual tune-up and priority service, so small problems get fixed before you notice them.</p></div>
       <div class="addon"><b>Power resilience</b><p>Battery backup sized for your network and key gear, so you stay online through an outage until your generator takes over.</p></div>
     </div>
   </div>
@@ -284,8 +283,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:
     <ol class="steps">
       <li><div class="dot">1</div><h3>Free walkthrough</h3><p>We walk your home, learn how you use each room and test your Wi-Fi coverage. Theaters, media rooms and pre-wire projects get a full design, and the design fee is credited to your project.</p></li>
       <li><div class="dot">2</div><h3>Proposal</h3><p>A system design with good, better and best options, the equipment list and a fixed price.</p></li>
-      <li><div class="dot">3</div><h3>Install</h3><p>Clean, concealed and labeled work, finished with a handoff sheet that explains what you have and how to use it.</p></li>
-      <li><div class="dot">4</div><h3>Care</h3><p>Optional ongoing support: we watch the network remotely and come back once a year to keep everything tuned.</p></li>
+      <li><div class="dot">3</div><h3>Install</h3><p>We install your equipment, conceal the wiring and label the connections.</p></li>
+      <li><div class="dot">4</div><h3>Handoff</h3><p>We show you how to use your system and leave a reference sheet with your equipment and instructions.</p></li>
     </ol>
   </div>
 </section>
@@ -309,7 +308,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:
   <div class="wrap about">
     <div>
       <h2>Locally owned. Built by neighbors.</h2>
-      <p class="lead">Cadence Home Technology is a family business run by Daniel and Jordan Poku, right here in Bridgeland. The same people design your system, install it and support it afterward, so nothing gets lost between a salesperson and a crew.</p>
+      <p class="lead">Cadence Home Technology is a family business run by Daniel and Jordan Poku, right here in Bridgeland. The same people design your system, install it and walk you through it, so nothing gets lost between a salesperson and a crew.</p>
       <p class="story">Daniel has spent 17 years in technology, from university IT and network engineering to designing cloud and AI systems for large enterprises, and he has been building audio and video systems just as long. That mix is the point: great sound and video depend on a network built to carry them, so we design both together.</p>
       <p class="story">Jordan brings a background in nursing and human development, and it shapes how we work with every family. We listen first, explain things in plain language, and design around how you actually live, not around a spec sheet.</p>
       <ul class="ref">
