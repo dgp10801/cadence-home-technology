@@ -21,8 +21,9 @@ const clipBlock = (v, n) => String(v ?? '').trim().slice(0, n);
 const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const isEmail = (s) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s);
 
-async function getToken(env) {
+async function getToken(env, signal) {
   const res = await fetch(`https://login.microsoftonline.com/${env.TENANT_ID}/oauth2/v2.0/token`, {
+    signal,
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({
@@ -32,8 +33,10 @@ async function getToken(env) {
       grant_type: 'client_credentials'
     })
   });
-  if (!res.ok) throw new Error(`Token request failed: ${res.status} ${await res.text()}`);
-  return (await res.json()).access_token;
+  if (!res.ok) throw new Error(`Token request failed: ${res.status}`);
+  const { access_token } = await res.json();
+  if (!access_token) throw new Error('Missing mail access token');
+  return access_token;
 }
 
 function buildMessage(f, mailbox) {
@@ -63,11 +66,11 @@ app.http('contact', {
     let d;
     try { d = await request.json(); } catch { return { status: 400, jsonBody: { ok: false, error: 'Invalid request.' } }; }
 
-    // Spam traps: hidden field filled in, or submitted faster than a person could type.
-    // Answer "ok" so bots learn nothing, but send nothing.
-    if (d.website) return { status: 200, jsonBody: { ok: true } };
-    const elapsed = Date.now() - Number(d.t || 0);
-    if (Number.isFinite(elapsed) && elapsed >= 0 && elapsed < 3000) return { status: 200, jsonBody: { ok: true } };
+    // Autofill and clock skew make elapsed time unreliable. Keep the honeypot,
+    // but never tell a visitor that an unsent request succeeded.
+    if (!d || typeof d !== 'object' || Array.isArray(d) || d.website) {
+      return { status: 400, jsonBody: { ok: false, error: 'Invalid request.' } };
+    }
 
     const f = {
       name: clip(d.name, LIMITS.name),
@@ -88,13 +91,15 @@ app.http('contact', {
     }
 
     try {
-      const token = await getToken(env);
+      const signal = AbortSignal.timeout(18000);
+      const token = await getToken(env, signal);
       const res = await fetch(`https://graph.microsoft.com/v1.0/users/${encodeURIComponent(env.MAILBOX)}/sendMail`, {
+        signal,
         method: 'POST',
         headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
         body: JSON.stringify(buildMessage(f, env.MAILBOX))
       });
-      if (res.status !== 202) throw new Error(`sendMail failed: ${res.status} ${await res.text()}`);
+      if (res.status !== 202) throw new Error(`sendMail failed: ${res.status}`);
       return { status: 200, jsonBody: { ok: true } };
     } catch (err) {
       context.error(err.message);

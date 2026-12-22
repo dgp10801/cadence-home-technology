@@ -3,17 +3,93 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cadence Home Technology</title>
+<title>Home Wi-Fi, Audio &amp; Theater in Cypress, TX | Cadence Home Technology</title>
+<link rel="canonical" href="https://cadencehometech.com/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta name="description" content="Whole-home networks, multi-room audio and dedicated theaters for homes in Bridgeland, Hockley, and northwest Houston.">
+<meta name="description" content="Cadence Home Technology installs home Wi-Fi, whole-home audio and home theaters in Cypress, Bridgeland, Hockley and northwest Houston. Book a free walkthrough.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Cadence Home Technology">
-<meta property="og:description" content="Whole-home networks, multi-room audio and dedicated theaters for homes in Bridgeland, Hockley, and northwest Houston.">
+<meta property="og:title" content="Home Wi-Fi, Audio &amp; Theater in Cypress, TX | Cadence Home Technology">
+<meta property="og:description" content="Cadence Home Technology installs home Wi-Fi, whole-home audio and home theaters in Cypress, Bridgeland, Hockley and northwest Houston. Book a free walkthrough.">
 <meta property="og:url" content="https://cadencehometech.com/">
 <meta property="og:image" content="https://cadencehometech.com/img/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://cadencehometech.com/#organization",
+  "name": "Cadence Home Technology",
+  "url": "https://cadencehometech.com/",
+  "image": "https://cadencehometech.com/img/share.jpg",
+  "telephone": "+18329872187",
+  "email": "hello@cadencehometech.com",
+  "areaServed": [
+    "Cypress, TX",
+    "Bridgeland",
+    "Towne Lake",
+    "Fairfield",
+    "Hockley, TX",
+    "Katy, TX",
+    "Northwest Houston"
+  ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Home technology services",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Home Wi-Fi and wired networks",
+          "url": "https://cadencehometech.com/#home-wifi"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Whole-home audio",
+          "url": "https://cadencehometech.com/#whole-home-audio"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Media rooms",
+          "url": "https://cadencehometech.com/#media-rooms"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Dedicated home theaters",
+          "url": "https://cadencehometech.com/#home-theater"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Outdoor TVs and patio audio",
+          "url": "https://cadencehometech.com/#outdoor-av"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Pre-drywall wiring design",
+          "url": "https://cadencehometech.com/#pre-wire"
+        }
+      }
+    ]
+  }
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -117,7 +193,12 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-
 .towns span{padding:6px 14px;border-radius:999px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);font-size:15px}
 .contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px 64px;align-items:start}
 .contact .lead{margin-top:18px}
-.mail{margin-top:22px;font-size:17px}
+.mail{margin-top:22px;font-size:17px;overflow-wrap:anywhere}
+.questions{border-top:1px solid var(--line);margin-top:36px;padding-top:28px}
+.questions h3{margin-bottom:12px}
+.questions details{border-bottom:1px solid var(--line)}
+.questions summary{cursor:pointer;padding:14px 0;font-weight:600}
+.questions p{max-width:75ch;padding:0 0 18px;color:var(--mute)}
 form{background:var(--dusk2);border-radius:20px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .f{display:grid;gap:6px}
 .f.full{grid-column:1/-1}
@@ -130,7 +211,7 @@ fieldset{border:0;margin:0;padding:0;grid-column:1/-1}
 .chips input{width:18px;height:18px;min-height:0;accent-color:var(--sig);margin:0}
 .chips label:has(input:checked){border-color:var(--sig)}
 form .btn{grid-column:1/-1;justify-self:start}
-.msg{grid-column:1/-1;color:#d9fbf7;font-size:15px}
+.msg{grid-column:1/-1;overflow-wrap:anywhere;color:#d9fbf7;font-size:15px}
 .msg.err{color:#ffd1c4}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 form .btn[disabled]{opacity:.6;cursor:wait}
@@ -161,8 +242,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:
   <div class="wrap">
     <div class="hero-top">
       <div>
-        <h1>Network, audio and theater, designed as one system.</h1>
-        <p class="lead">Cadence Home Technology designs and installs whole-home networks, multi-room audio and dedicated theaters for homes in Bridgeland, Hockley, and northwest Houston.</p>
+        <h1>Home Wi-Fi, audio and theater, designed as one system.</h1>
+        <p class="lead">Based in Bridgeland, Cadence Home Technology designs and installs home networks, whole-home audio and home theaters across Cypress, TX, Hockley and northwest Houston.</p>
       </div>
       <div class="ctas">
         <a class="btn pri" href="#contact">Book a free walkthrough</a>
@@ -267,7 +348,44 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:
       <h2>Start with the network. Add the rooms you care about.</h2>
       <p class="lead">Six packages with a clear scope, sized to your home. Every project begins with a free walkthrough, and every system is built on the network underneath it.</p>
     </div>
-    <div class="pk" id="pk"></div>
+    <div class="pk" id="pk">
+      <article class="card" id="home-wifi">
+        <svg viewBox="0 0 52 52" style="color:var(--link)" aria-hidden="true"><rect x="8" y="30" width="36" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="15" cy="36" r="2" fill="currentColor"/><path d="M14 22a17 17 0 0 1 24 0M19 26a9 9 0 0 1 14 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <h3>Home Wi-Fi and wired networks</h3>
+        <p>The network everything else runs on.</p>
+        <ul><li>Gateway, PoE switch and ceiling access points</li><li>Wired drops to TVs, offices and game rooms</li><li>Separate networks for guests and smart devices</li></ul>
+      </article>
+      <article class="card" id="whole-home-audio">
+        <svg viewBox="0 0 52 52" style="color:var(--link)" aria-hidden="true"><circle cx="26" cy="26" r="16" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="26" cy="26" r="7" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="26" cy="26" r="2" fill="currentColor"/></svg>
+        <h3>Whole-home audio</h3>
+        <p>Music in every room you choose, from one app.</p>
+        <ul><li>In-ceiling, in-wall and outdoor speakers</li><li>Kitchen, dining, baths, game room and patio</li><li>Soundbars for living rooms and bedrooms</li></ul>
+      </article>
+      <article class="card" id="media-rooms">
+        <svg viewBox="0 0 52 52" style="color:var(--link)" aria-hidden="true"><rect x="6" y="12" width="40" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M18 42h16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M10 40v-4M42 40v-4" stroke="currentColor" stroke-width="2.5"/></svg>
+        <h3>Media rooms</h3>
+        <p>Big-screen viewing and real sound in a room you already use.</p>
+        <ul><li>Surround sound sized to the room and your budget</li><li>From a great soundbar to a full speaker system</li><li>Clean, concealed wiring and a home for the equipment</li></ul>
+      </article>
+      <article class="card" id="home-theater">
+        <svg viewBox="0 0 52 52" style="color:var(--link)" aria-hidden="true"><rect x="8" y="8" width="36" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M10 40h32M14 34h24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <h3>Dedicated home theaters</h3>
+        <p>A room set aside for movies, games and game day.</p>
+        <ul><li>Projector or a very large screen, whichever fits the room</li><li>Surround sound designed around the space and seating</li><li>Lighting, controls and acoustics planned together</li></ul>
+      </article>
+      <article class="card" id="outdoor-av">
+        <svg viewBox="0 0 52 52" style="color:var(--link)" aria-hidden="true"><path d="M6 18 26 8l20 10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><rect x="14" y="20" width="24" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M10 18v26M42 18v26" stroke="currentColor" stroke-width="2.5"/></svg>
+        <h3>Outdoor TVs and patio audio</h3>
+        <p>Your covered patio, finished.</p>
+        <ul><li>Outdoor-rated TV, mounted and concealed</li><li>Patio speakers on their own zone</li><li>Outdoor access point for full coverage</li></ul>
+      </article>
+      <article class="card" id="pre-wire">
+        <svg viewBox="0 0 52 52" style="color:var(--link)" aria-hidden="true"><rect x="8" y="8" width="36" height="36" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M8 24h18V8M26 24v20" stroke="currentColor" stroke-width="2.5"/><circle cx="36" cy="16" r="3" fill="currentColor"/><circle cx="16" cy="34" r="3" fill="currentColor"/></svg>
+        <h3>Pre-drywall wiring design</h3>
+        <p>Still building? Plan it before the walls close.</p>
+        <ul><li>Plan review and walkthrough with you</li><li>Every drop marked: Wi-Fi, speakers, TVs, conduit</li><li>Coordination with your builder where allowed</li></ul>
+      </article>
+    </div>
     <div class="addons">
       <div class="addon"><b>Power resilience</b><p>Battery backup sized for your network and key gear, so you stay online through an outage until your generator takes over.</p></div>
     </div>
@@ -286,6 +404,25 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:
       <li><div class="dot">3</div><h3>Install</h3><p>We install your equipment, conceal the wiring and label the connections.</p></li>
       <li><div class="dot">4</div><h3>Handoff</h3><p>We show you how to use your system and leave a reference sheet with your equipment and instructions.</p></li>
     </ol>
+    <div class="questions" id="questions">
+      <h3>Before your walkthrough</h3>
+      <details>
+        <summary>Can you improve Wi-Fi upstairs or on a covered patio?</summary>
+        <p>Show us where calls drop or streams pause. We test coverage in those spots and check where a wired access point could go. In a two-story home, a ceiling location upstairs may serve the bedrooms while a separate outdoor access point covers the patio.</p>
+      </details>
+      <details>
+        <summary>Can the kitchen and patio play different music?</summary>
+        <p>Yes. We can set them up as separate audio zones so you can choose a different source or volume in each space, then group them for a party. Tell us which rooms you usually listen to together.</p>
+      </details>
+      <details>
+        <summary>Can you add a home theater to a finished room?</summary>
+        <p>We check seating distance, light, equipment space and routes for speaker wire before recommending a screen or projector. If you already have a receiver or speakers, have the model numbers handy so we can check what you can reuse.</p>
+      </details>
+      <details>
+        <summary>What’s included in the free walkthrough?</summary>
+        <p>We walk the rooms with you, discuss how you use them and check Wi-Fi coverage. For a theater, media room or pre-wire project, detailed design is a separate paid step. We credit that fee toward the project if you move forward.</p>
+      </details>
+    </div>
   </div>
 </section>
 
@@ -339,17 +476,25 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:
       <p class="lead">Tell us a little about your home and what you want it to do. We'll reply to set up a walkthrough.</p>
       <p class="mail">Prefer to call or email? <a href="tel:+18329872187">(832) 987-2187</a> · <a href="mailto:hello@cadencehometech.com">hello@cadencehometech.com</a></p>
     </div>
-    <form id="f" novalidate>
+    <noscript><p>Please call or email us using the links above to request a walkthrough.</p><style>#f{display:none}</style></noscript>
+    <form id="f" method="post" action="/api/contact" novalidate>
       <div class="f"><label for="nm">Name</label><input id="nm" name="name" autocomplete="name" required></div>
       <div class="f"><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="email" required></div>
       <div class="f"><label for="ph">Phone</label><input id="ph" name="phone" type="tel" autocomplete="tel"></div>
       <div class="f"><label for="hd">Neighborhood</label><input id="hd" name="neighborhood" placeholder="e.g. Bridgeland, Parkland Village"></div>
       <fieldset><legend>Interested in</legend>
-        <div class="chips" id="chips"></div>
+        <div class="chips" id="chips">
+          <label for="c0"><input type="checkbox" id="c0" name="interest" value="Network and Wi-Fi">Network and Wi-Fi</label>
+          <label for="c1"><input type="checkbox" id="c1" name="interest" value="Whole-home audio">Whole-home audio</label>
+          <label for="c2"><input type="checkbox" id="c2" name="interest" value="Media room">Media room</label>
+          <label for="c3"><input type="checkbox" id="c3" name="interest" value="Dedicated theater">Dedicated theater</label>
+          <label for="c4"><input type="checkbox" id="c4" name="interest" value="Patio AV">Patio AV</label>
+          <label for="c5"><input type="checkbox" id="c5" name="interest" value="Pre-drywall design">Pre-drywall design</label>
+        </div>
       </fieldset>
       <div class="hp" aria-hidden="true"><label for="ws">Website</label><input id="ws" name="website" tabindex="-1" autocomplete="off"></div>
       <div class="f full"><label for="ms">Anything else?</label><textarea id="ms" name="message" placeholder="New build or existing home, rooms you're thinking about, timing"></textarea></div>
-      <button class="btn pri" type="submit">Request a walkthrough</button>
+      <button class="btn pri" type="submit" disabled>Request a walkthrough</button>
       <p class="msg" id="msg" role="status" aria-live="polite"></p>
     </form>
   </div>
@@ -358,7 +503,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:
 <footer>
   <div class="wrap">
     <span>© <span id="yr">2026</span> Cadence Home Technology, a DBA of ILO Innovations LLC</span>
-    <span>Bridgeland, Hockley, and northwest Houston · <a href="tel:+18329872187" style="color:#4fd6c8">(832) 987-2187</a> · <a href="mailto:hello@cadencehometech.com" style="color:#4fd6c8">hello@cadencehometech.com</a></span>
+    <span>Cypress, Bridgeland, Hockley and northwest Houston · <a href="tel:+18329872187" style="color:#4fd6c8">(832) 987-2187</a> · <a href="mailto:hello@cadencehometech.com" style="color:#4fd6c8">hello@cadencehometech.com</a></span>
   </div>
 </footer>
 
@@ -377,28 +522,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:
   }
 }
 {
-  const ic = {
-    net:'<rect x="8" y="30" width="36" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="15" cy="36" r="2" fill="currentColor"/><path d="M14 22a17 17 0 0 1 24 0M19 26a9 9 0 0 1 14 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>',
-    aud:'<circle cx="26" cy="26" r="16" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="26" cy="26" r="7" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="26" cy="26" r="2" fill="currentColor"/>',
-    med:'<rect x="6" y="12" width="40" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M18 42h16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M10 40v-4M42 40v-4" stroke="currentColor" stroke-width="2.5"/>',
-    thr:'<rect x="8" y="8" width="36" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M10 40h32M14 34h24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>',
-    out:'<path d="M6 18 26 8l20 10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><rect x="14" y="20" width="24" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M10 18v26M42 18v26" stroke="currentColor" stroke-width="2.5"/>',
-    pre:'<rect x="8" y="8" width="36" height="36" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M8 24h18V8M26 24v20" stroke="currentColor" stroke-width="2.5"/><circle cx="36" cy="16" r="3" fill="currentColor"/><circle cx="16" cy="34" r="3" fill="currentColor"/>'
-  };
-  const pk = [
-    ['net','Connected Home Foundation','The network everything else runs on.',['Gateway, PoE switch and ceiling access points','Wired drops to TVs, offices and game rooms','Separate networks for guests and smart devices']],
-    ['aud','Whole-Home Audio','Music in every room you choose, from one app.',['In-ceiling, in-wall and outdoor speakers','Kitchen, dining, baths, game room and patio','Soundbars for living rooms and bedrooms']],
-    ['med','Media Room','Big-screen viewing and real sound in a room you already use.',['Surround sound sized to the room and your budget','From a great soundbar to a full speaker system','Clean, concealed wiring and a home for the equipment']],
-    ['thr','Dedicated Theater','A room set aside for movies, games and game day.',['Projector or a very large screen, whichever fits the room','Surround sound designed around the space and seating','Lighting, controls and acoustics planned together']],
-    ['out','Outdoor Living','Your covered patio, finished.',['Outdoor-rated TV, mounted and concealed','Patio speakers on their own zone','Outdoor access point for full coverage']],
-    ['pre','Pre-Drywall Design','Still building? Plan it before the walls close.',['Plan review and walkthrough with you','Every drop marked: Wi-Fi, speakers, TVs, conduit','Coordination with your builder where allowed']]
-  ];
-  document.getElementById('pk').innerHTML = pk.map(([i,t,d,l]) =>
-    `<article class="card"><svg viewBox="0 0 52 52" style="color:var(--link)" aria-hidden="true">${ic[i]}</svg><h3>${t}</h3><p>${d}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
-
-  const opts = ['Network and Wi-Fi','Whole-home audio','Media room','Dedicated theater','Patio AV','Pre-drywall design'];
-  document.getElementById('chips').innerHTML = opts.map((o,n)=>`<label for="c${n}"><input type="checkbox" id="c${n}" name="interest" value="${o}">${o}</label>`).join('');
-
   const g = document.getElementById('stars');
   let s = 7;
   const r = () => (s = s * 16807 % 2147483647) / 2147483647;
@@ -410,10 +533,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:
 
   const f = document.getElementById('f'), msg = document.getElementById('msg');
   const btn = f.querySelector('button[type=submit]');
-  const started = Date.now();
+  btn.disabled = false;
   const say = (text, bad) => { msg.textContent = text; msg.classList.toggle('err', !!bad); };
   f.addEventListener('submit', async e => {
     e.preventDefault();
+    if (btn.disabled) return;
     const d = new FormData(f);
     const name = (d.get('name') || '').trim(), email = (d.get('email') || '').trim();
     if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { say('Please add your name and a valid email so we can reach you.', true); return; }
@@ -423,19 +547,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:
       neighborhood: d.get('neighborhood') || '',
       interests: d.getAll('interest'),
       message: d.get('message') || '',
-      website: d.get('website') || '',
-      t: started
+      website: d.get('website') || ''
     };
     btn.disabled = true; btn.textContent = 'Sending…'; say('');
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 25000);
     try {
-      const res = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      const res = await fetch('/api/contact', { signal: controller.signal, method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
       const out = await res.json().catch(() => ({}));
       if (!res.ok || !out.ok) throw new Error(out.error || 'Send failed');
       f.reset();
       say(`Thanks, ${name.split(' ')[0]}. Your request is in, and we'll reply by email to set up a walkthrough.`);
     } catch (err) {
-      say('Sorry, your request did not go through. Please email hello@cadencehometech.com and we will get right back to you.', true);
+      say('We couldn’t confirm your request. Please call (832) 987-2187 or email hello@cadencehometech.com.', true);
     } finally {
+      clearTimeout(timeout);
       btn.disabled = false; btn.textContent = 'Request a walkthrough';
     }
   });
