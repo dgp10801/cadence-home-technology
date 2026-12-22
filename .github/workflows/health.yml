@@ -1,0 +1,26 @@
+name: Public site health
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/scripts/monitor.cjs
+      - .github/workflows/health.yml
+permissions:
+  contents: read
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check production and record a baseline
+        shell: bash
+        run: |
+          set -o pipefail
+          echo '### Public site and intake checks' >> "$GITHUB_STEP_SUMMARY"
+          node .github/scripts/monitor.cjs | tee -a "$GITHUB_STEP_SUMMARY"
