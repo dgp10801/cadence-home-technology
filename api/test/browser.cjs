@@ -67,6 +67,31 @@ const {chromium}=require('playwright-core'),fs=require('node:fs'),assert=require
   assert.equal(events.length,pages.size+3);
   assert.equal(await page.locator('button[type=submit]').isEnabled(),true);
   assert.deepEqual(posts[1].interests,['Whole-home audio']);
+  // Each guide must be reachable from the header, including on small phones.
+  const toggle=page.locator('#site-menu summary');
+  const panel=page.locator('.menu-panel');
+  await page.goto('https://preview.invalid/');
+  assert.equal(await toggle.innerText(),width<=940?'Menu':'Services');
+  await toggle.press('Enter');
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Escape');
+  assert.equal(await panel.isVisible(),false);
+  assert.ok(await toggle.evaluate(e=>document.activeElement===e));
+  await toggle.click();
+  const box=await panel.boundingBox();
+  assert.ok(box.x>=0 && box.x+box.width<=width && box.y+box.height<=844);
+  for(const id of ['gallery','services','process','about','contact'])
+    assert.equal(await page.locator('nav a[href="#'+id+'"]:visible').count(),1,id);
+  await panel.locator('[href="#services"]').click();
+  await page.waitForURL('**/#services');
+  assert.equal(await panel.isVisible(),false);
+  for(const {route} of routes){
+    await page.goto('https://preview.invalid/');
+    await toggle.click();
+    await panel.locator('a[href="'+route+'"]').click();
+    await page.waitForURL('https://preview.invalid'+route);
+    assert.equal(await page.locator('h1').count(),1);
+  }
   assert.deepEqual(errors,[]);
   const overflow=await page.locator('h1, h2, article, summary, .btn, .mail, label, .contact, footer, input:not([tabindex])').evaluateAll(nodes=>nodes.filter(e=>!e.closest('.hp')&&e.getBoundingClientRect().right>window.innerWidth+1).map(e=>e.outerHTML.slice(0,100)));
   console.log(width,{overflow},'rejected and accepted form OK');
