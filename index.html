@@ -121,11 +121,35 @@ a{color:var(--link)}
 nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px max(5vw,16px);background:var(--dusk);color:var(--on)}
 .brand{display:flex;align-items:center;gap:10px;color:var(--on);text-decoration:none}
 .brand .wm{display:flex;flex-direction:column;align-items:center;gap:4px}
-.brand b{font-family:Urbanist,sans-serif;font-size:20px;font-weight:700;line-height:1;letter-spacing:.16em;margin-right:-.16em}
+.brand b{font-family:Urbanist,Inter,system-ui,sans-serif;font-size:20px;font-weight:700;line-height:1;letter-spacing:.16em;margin-right:-.16em}
 .brand .wm span{font-size:11px;font-weight:600;letter-spacing:.28em;margin-right:-.28em;color:#cfc8e6}
 .links{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
 .links a{color:#e3def3;text-decoration:none;font-size:15px}
-.links a:hover{color:#fff}
+.links a:hover,.menu summary:hover,.menu[open] summary{color:#fff}
+.menu{position:relative}
+.menu summary{display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;cursor:pointer;list-style:none;font-size:15px;color:#e3def3}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary:focus-visible{outline:3px solid var(--sig);outline-offset:3px}
+.menu summary::after{content:"";width:7px;height:7px;border:solid var(--sig);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.menu[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.menu-panel{position:absolute;z-index:2;top:calc(100% + 8px);left:-18px;width:270px;max-height:calc(100dvh - 92px);overflow:auto;background:var(--dusk2);padding:8px;border:1px solid #574d7e;border-radius:16px;box-shadow:0 12px 32px #13101d55}
+.menu-panel a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:46px;padding:8px 12px;border-radius:9px;color:var(--on)}
+.menu-panel a:not(.btn):is(:hover,:focus-visible){background:var(--dusk)}
+.menu-panel a[href^="/"]::after{content:"";width:7px;height:7px;border:solid var(--sig);border-width:2px 2px 0 0;transform:rotate(45deg)}
+.menu-panel .all{color:var(--sig);font-weight:600}
+.menu-panel .local,.menu-shortcuts{margin-top:5px;padding-top:5px;border-top:1px solid #574d7e}
+.compact,.menu-panel .btn{display:none}
+@media (max-width:940px){
+  .links>a:not(.btn),.menu .wide{display:none}
+  .compact{display:block}
+  .menu summary{border:1px solid #716796;padding:0 16px;border-radius:999px;font-weight:600}
+  .menu-panel{left:auto;right:0;width:min(330px,90vw)}
+}
+@media (max-width:600px){
+  .links>.btn{display:none}
+  .menu-panel{width:min(400px,90vw)}
+  .menu-panel .btn{display:flex;justify-content:center;border-radius:999px;margin:6px 4px 4px}
+}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;font:600 16px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer}
 .btn.pri{background:var(--sig);color:#10202a}
 .btn.pri:hover{background:#7ee6dc}
@@ -218,7 +242,8 @@ form .btn[disabled]{opacity:.6;cursor:wait}
 footer{padding:28px max(5vw,16px);background:#1d1834;color:#bdb6d6;font-size:15px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:wrap}
 @media (max-width:900px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps::before{display:none}}
-@media (max-width:760px){.hero-top,.head,.why,.about,.contact{grid-template-columns:minmax(0,1fr)}.ctas{justify-content:flex-start}.pk,.addons{grid-template-columns:minmax(0,1fr)}.links a:not(.btn){display:none}}
+@media (max-width:760px){.hero-top,.head,.why,.about,.contact{grid-template-columns:minmax(0,1fr)}.ctas{justify-content:flex-start}.pk,.addons{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:360px){.brand b{font-size:16px}.brand svg{width:34px}}
 @media (max-width:600px){.lbl{display:none}.steps{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr)}.brand .wm span{display:none}}
 .card .guide{grid-column:2;margin-top:10px;font-weight:600;text-decoration:underline}
 .notice{grid-column:1/-1;color:#e3def3;font-size:14px}
@@ -234,7 +259,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:
   </a>
   <div class="links">
     <a href="#gallery">Gallery</a>
-    <a href="#services">Services</a>
+    <details class="menu" id="site-menu">
+      <summary><span class="wide">Services</span><span class="compact">Menu</span></summary>
+      <div class="menu-panel">
+        <a href="/home-theater-cypress-tx">Home theater</a>
+        <a href="/whole-home-audio-cypress-tx">Whole-home audio</a>
+        <a href="/home-networking-cypress-tx">Home Wi-Fi &amp; networking</a>
+        <a class="all" href="#services">All services &amp; packages</a>
+        <div class="local"><a href="/bridgeland">Services in Bridgeland</a></div>
+        <div class="compact menu-shortcuts">
+          <a href="#gallery">Gallery</a>
+          <a href="#process">How it works</a>
+          <a href="#about">About</a>
+          <a class="btn pri" href="#contact">Free walkthrough</a>
+        </div>
+      </div>
+    </details>
     <a href="#process">How it works</a>
     <a href="#about">About</a>
     <a class="btn pri" href="#contact">Free walkthrough</a>

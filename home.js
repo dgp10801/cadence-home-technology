@@ -56,3 +56,23 @@
     }
   });
 }
+
+{
+  const menu = document.getElementById('site-menu');
+  if (menu) {
+    const closeOutside = e => {
+      if (menu.open && !menu.contains(e.target)) menu.open = false;
+    };
+    document.addEventListener('click', closeOutside);
+    document.addEventListener('focusin', closeOutside);
+    menu.addEventListener('click', e => {
+      if (e.target.closest('a')) menu.open = false;
+    });
+    document.addEventListener('keydown', e => {
+      if (menu.open && e.key === 'Escape') {
+        menu.open = false;
+        menu.querySelector('summary').focus();
+      }
+    });
+  }
+}
