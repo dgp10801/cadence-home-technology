@@ -33,9 +33,10 @@ function checkRobots(body) {
 
 function checkMap(body) {
   const urls = Array.from(body.matchAll(/<loc>([^<]+)<\/loc>/g), m => m[1].trim());
-  verify(/<urlset\b/.test(body) && body.includes('</urlset>') && urls.length === 1 &&
-    urls[0] === origin + '/', 'Expected only the canonical homepage in the sitemap');
-  return '1 canonical page listed';
+  const expected = ["/", "/home-theater-cypress-tx", "/whole-home-audio-cypress-tx", "/home-networking-cypress-tx", "/bridgeland"];
+  verify(/<urlset\b/.test(body) && body.includes('</urlset>') && urls.length === expected.length &&
+    expected.every(path => urls.includes(origin + path)), 'Review sitemap URLs');
+  return urls.length + ' canonical pages listed';
 }
 
 async function monitor(request = fetch, log = console.log) {

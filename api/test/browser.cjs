@@ -4,11 +4,23 @@ const {chromium}=require('playwright-core'),fs=require('node:fs'),assert=require
  try{
  for(const width of [320,390,768,1440]){
   const page=await browser.newPage({viewport:{width,height:844},isMobile:width<=390,hasTouch:width<=390,reducedMotion:'reduce'});
-  const errors=[], posts=[];
+  const errors=[], posts=[], events=[];
+  const config=JSON.parse(fs.readFileSync('staticwebapp.config.json'));
+  const routes=config.routes.filter(r=>r.rewrite);
+  const pages=new Map([['/','index.html'],['/privacy.html','privacy.html'],['/terms.html','terms.html'],
+    ...routes.map(r=>[r.route,r.rewrite.slice(1)])]);
   page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/*', route=>{
     const req=route.request();
-    if(req.url()==='https://preview.invalid/')return route.fulfill({contentType:'text/html',body:fs.readFileSync('index.html')});
+    const url=new URL(req.url()), path=url.pathname;
+    if(url.origin!=='https://preview.invalid') return route.abort();
+    if(pages.has(path)) return route.fulfill({headers:config.globalHeaders,contentType:'text/html',body:fs.readFileSync(pages.get(path))});
+    if(['/metrics.js','/home.js','/pages.css'].includes(path))
+      return route.fulfill({contentType:path.endsWith('.css')?'text/css':'text/javascript',body:fs.readFileSync(path.slice(1))});
+    if(path==='/api/metrics'){
+      events.push(req.postDataJSON());
+      return route.fulfill({status:204});
+    }
     if(req.url()==='https://preview.invalid/api/contact'){
       posts.push(req.postDataJSON());
       return route.fulfill({json:{ok:posts.length>1},status:posts.length>1?200:503});
@@ -16,7 +28,22 @@ const {chromium}=require('playwright-core'),fs=require('node:fs'),assert=require
     return route.abort();
   });
   page.setDefaultTimeout(4500);
-  await page.goto('https://preview.invalid/');
+  await page.addInitScript(()=>document.addEventListener('securitypolicyviolation',e=>{throw Error(e.blockedURI)}));
+  for(const [path] of pages){
+    await page.goto('https://preview.invalid'+path+'?src=gbp&private=excluded');
+    assert.equal(await page.locator('h1').count(),1);
+    assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://cadencehometech.com'+path);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,path);
+    assert.equal(await page.evaluate(()=>document.cookie+localStorage.length+sessionStorage.length),'00');
+    if(path!=='/') assert.equal(await page.locator('nav a').last().getAttribute('href'),'https://preview.invalid/?src=gbp#contact');
+  }
+  await page.goto('https://preview.invalid/?src=gbp');
+  await page.evaluate(()=>{
+    for(const a of document.querySelectorAll('footer a[href^="tel:"],footer a[href^="mailto:"]')){
+      a.addEventListener('click',e=>e.preventDefault());
+      a.click();
+    }
+  });
   await page.locator('.ctas .pri').click();
   await page.locator('#nm').fill('Test');
   await page.locator('#em').fill('test@example.invalid');
@@ -29,6 +56,16 @@ const {chromium}=require('playwright-core'),fs=require('node:fs'),assert=require
   await page.waitForFunction(()=>document.querySelector('#msg').textContent.includes('Your request is in'));
   assert.equal(await page.locator('#ms').inputValue(),'');
   assert.equal(posts.length,2);
+  assert.equal(posts[1].source,'gbp');
+  assert.equal(events.length,pages.size+3);
+  assert.deepEqual(events.slice(-2).map(x=>x.event),['phone','email']);
+  assert.ok(events.every(x=>x.source==='gbp' && Object.keys(x).length===3));
+  assert.doesNotMatch(JSON.stringify(events),/excluded|Test|example/);
+  await page.addInitScript(()=>Object.defineProperty(navigator,'globalPrivacyControl',{value:true}));
+  await page.reload();
+  assert.equal(await page.locator('#f').getAttribute('data-source'),null);
+  assert.equal(events.length,pages.size+3);
+  assert.equal(await page.locator('button[type=submit]').isEnabled(),true);
   assert.deepEqual(posts[1].interests,['Whole-home audio']);
   assert.deepEqual(errors,[]);
   const overflow=await page.locator('h1, h2, article, summary, .btn, .mail, label, .contact, footer, input:not([tabindex])').evaluateAll(nodes=>nodes.filter(e=>!e.closest('.hp')&&e.getBoundingClientRect().right>window.innerWidth+1).map(e=>e.outerHTML.slice(0,100)));

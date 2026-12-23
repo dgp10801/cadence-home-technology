@@ -17,7 +17,7 @@ function fixture({ token = 'mock', status = 202, offline = false, configured = t
   const env = { TENANT_ID: 'example', CLIENT_ID: 'fake', CLIENT_SECRET: 'fake', MAILBOX: mailbox };
   vm.runInNewContext(source, {
     require: mod => { assert.equal(mod, '@azure/functions'); return { app }; },
-    process: { env: configured ? env : {} }, AbortSignal, URLSearchParams,
+    process: { env: configured ? env : {} }, AbortSignal, URLSearchParams, setInterval: () => ({unref() {}}),
     fetch: async (url, options) => {
       if (offline) throw new Error('offline');
       if (url.endsWith('/token')) return { ok: true, json: () => ({ access_token: token }) };
@@ -25,7 +25,10 @@ function fixture({ token = 'mock', status = 202, offline = false, configured = t
       return { status };
     }
   });
-  const submit = data => handler({ json: async () => data }, { error: msg => logs.push(msg) });
+  const submit = (data, headers = {}) => handler({
+    headers: new Headers({'content-type':'application/json', ...headers}),
+    text: async () => JSON.stringify(data)
+  }, { error: msg => logs.push(msg), log: msg => logs.push(msg) });
   return { calls, logs, submit };
 }
 
@@ -66,8 +69,8 @@ test('missing configuration, unavailable auth and unaccepted mail return failure
   }
 });
 
-test('inline form clears only on acceptance and ignores duplicate submits in flight', async () => {
-  const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+test('walkthrough form clears only on acceptance and ignores duplicate submits in flight', async () => {
+  const script = read('home.js');
   for (const status of [202, 503]) {
     const { calls, submit } = fixture({ status });
     let listener, resets = 0;
@@ -105,7 +108,7 @@ test('canonical, sitemap, service links and business information match the stati
   assert.ok(read('sitemap.xml').includes('<loc>' + home + '</loc>'));
   assert.ok(read('robots.txt').includes('Sitemap: ' + home + 'sitemap.xml'));
   assert.ok(read('robots.txt').includes('User-agent: *\nAllow: /'));
-  const visible = html.split('<body>')[1].split('<script>')[0];
+  const visible = html.split('<body data-page="home">')[1].split('<script>')[0];
   for (const field of [data.telephone, data.email, ...data.areaServed.map(x => x.split(',')[0])]) {
     assert.ok(visible.toLowerCase().includes(field.toLowerCase()), field);
   }
@@ -126,4 +129,59 @@ test('every visible service checkbox survives the API allowlist', async () => {
   const content = calls[0].body.message.body.content;
   assert.ok(content.includes(interests.join(', ')));
   assert.ok(!content.includes('not offered'));
+});
+
+test('reject oversized, cross-site, malformed and repeated requests before mail', async () => {
+  const {calls, submit} = fixture();
+  for (const [data, headers] of [
+    [customer, {'content-type':'text/plain'}], [customer, {'sec-fetch-site':'cross-site'}],
+    [customer, {'content-length':'33000'}], [{...customer, message:'a'.repeat(4001)}],
+    [{...customer, phone:{}}], [{...customer, interests:Array(13).fill('Media room')}]
+  ]) assert.equal((await submit(data,headers)).status,400);
+  assert.equal(calls.length,0);
+  for (let i=0; i<3; i++) assert.equal((await submit(customer)).status,200);
+  assert.equal((await submit({...customer, email: customer.email.toUpperCase()})).status,429);
+  assert.equal(calls.length,3);
+});
+
+test('only accepted mail produces a conversion with a known source', async () => {
+  for (const [status, source, count] of [[202,'gbp',1],[500,'google',0],[202,customer.email,0],[202,undefined,0]]) {
+    const {submit, logs} = fixture({status});
+    await submit({...customer, source});
+    assert.deepEqual(logs.filter(l=>l.startsWith('cadence.web')), count ? ['cadence.web accepted home gbp'] : []);
+  }
+});
+
+test('analytics accepts only known labels and cannot record a forged acceptance', async () => {
+  let handler;
+  const logs=[];
+  vm.runInNewContext(read('api/src/functions/metrics.js'), {
+    require: () => ({app:{http:(_,opts)=>{handler=opts.handler;}}})
+  });
+  const send = data => handler({headers:new Headers({'Content-Type':'application/json'}),
+    text:async()=>JSON.stringify(data)}, {log:m=>logs.push(m)});
+  const event={event:'phone',source:'gbp',page:'home'};
+  assert.equal((await send(event)).status,204);
+  for (const bad of [{event:'accepted'}, {page:'unknown'}, {source:customer.email}, {extra:'private'}])
+    assert.equal((await send({...event,...bad})).status,400);
+  assert.deepEqual(logs,['cadence.web phone home gbp']);
+});
+
+test('service routes, home links, metadata and sitemap agree', () => {
+  const config=JSON.parse(read('staticwebapp.config.json'));
+  const origin='https://cadencehometech.com';
+  const routes=config.routes.filter(r=>r.rewrite);
+  const sitemap=read('sitemap.xml');
+  assert.equal(routes.length,4);
+  for (const {route,rewrite} of routes) {
+    const page=read(rewrite.slice(1));
+    const service=JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    assert.equal(service.url,origin+route);
+    assert.ok(html.includes('href="'+route+'"'));
+    assert.ok(sitemap.includes('<loc>'+service.url+'</loc>'));
+    assert.ok(page.includes('href="/#contact"'));
+    assert.ok(page.includes('href="'+service.url+'"'));
+    assert.ok(config.routes.some(r=>r.route===rewrite && r.redirect===route));
+    assert.doesNotMatch(page,/aggregateRating|testimonial|fully insured/i);
+  }
 });
