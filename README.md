@@ -1,6 +1,6 @@
 # Cadence Home Technology
 
-Website for [cadencehometech.com](https://cadencehometech.com). A single static page (`index.html`) hosted on Azure Static Web Apps.
+Website for [cadencehometech.com](https://cadencehometech.com). Static pages and a managed Functions API hosted on Azure Static Web Apps.
 
 Cadence Home Technology is a DBA of ILO Innovations LLC.
 
@@ -54,3 +54,43 @@ next 28 days on the same property, country, search type and time basis. Keep the
 Inspect https://cadencehometech.com/ in each console. Confirm the chosen canonical, check
 https://cadencehometech.com/sitemap.xml and investigate exclusions. Keep missing metrics
 unknown. A public site search is a spot check only.
+
+## Sprint 3 release checks
+
+Keep the pull request in draft until Daniel approves production. The PR workflow creates
+a preview. Merging to main deploys the live domain.
+
+- Review privacy and terms against actual mailbox access, data sharing, retention, design fees and fee credits. Confirm coverage before reintroducing an insurance claim.
+- In Entra and Exchange check the Graph app secret expiration, rotation owner and effective send scope. Verify the shared mailbox is allowed and an unrelated mailbox is denied. Check for tenant-wide permissions that would bypass a scope. Keep credentials out of source control.
+- Check the preview for Node 22 startup, canonical links, page navigation, content policy, fonts, gallery, redirects and form validation. Do not submit customer information in preview.
+- After approval and deployment check the apex, www and cadencehometechnology.com redirects, plus live phone/email links. Use a separately authorized test for inbox delivery.
+- In Google Search Console and Bing Webmaster Tools verify ownership for cadencehometech.com. Use the production property only. Submit https://cadencehometech.com/sitemap.xml after deployment and inspect each of the five listed URLs. Use the baseline table above. Never submit preview URLs.
+
+### Measuring inquiries
+
+The site uses same-origin events without analytics cookies or client IDs. Browsers exposing
+Global Privacy Control or Do Not Track are excluded. Optional source tag for the Google
+Business Profile website link after approval: https://cadencehometech.com/?src=gbp
+The source label follows internal links. Untagged traffic without a known referrer is other.
+The mail API records accepted only after Graph returns 202. Clicks are intent and views
+are page loads, not distinct visitors. Blockers, bots, duplicates, sampling, shared links
+and client-supplied labels can skew counts. Reconcile with the inbox before using for sales.
+
+Check the production Static Web App's Application Insights connection, cost, access,
+sampling and retention before relying on reports. No browser SDK or new resource is required
+by the site code. Use a separate production resource or filter by deployment in shared logs.
+In Application Insights Logs, check for events with this query:
+
+```kusto
+traces
+| where timestamp > ago(28d)
+| where message startswith "cadence.web "
+| parse message with "cadence.web " action:string " " page:string " " source:string
+| summarize events=sum(itemCount) by bin(timestamp,1d), action, page, source
+| order by timestamp desc
+```
+
+Event labels are fixed. No form values, raw referrers or raw query strings are included in
+these events. Platform request logs are separate. Review retention and avoid personal
+data in URLs. The contact burst limit is local to a worker, so it cannot stop distributed
+abuse. Monitor volume and add edge controls if needed.

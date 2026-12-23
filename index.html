@@ -190,7 +190,7 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-
 .area h3{margin-bottom:10px}
 .area p{color:var(--mute)}
 .towns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.towns span{padding:6px 14px;border-radius:999px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);font-size:15px}
+.towns span,.towns a{padding:6px 14px;border-radius:999px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);font-size:15px}
 .contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px 64px;align-items:start}
 .contact .lead{margin-top:18px}
 .mail{margin-top:22px;font-size:17px;overflow-wrap:anywhere}
@@ -220,9 +220,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:
 @media (max-width:900px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps::before{display:none}}
 @media (max-width:760px){.hero-top,.head,.why,.about,.contact{grid-template-columns:minmax(0,1fr)}.ctas{justify-content:flex-start}.pk,.addons{grid-template-columns:minmax(0,1fr)}.links a:not(.btn){display:none}}
 @media (max-width:600px){.lbl{display:none}.steps{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr)}.brand .wm span{display:none}}
+.card .guide{grid-column:2;margin-top:10px;font-weight:600;text-decoration:underline}
+.notice{grid-column:1/-1;color:#e3def3;font-size:14px}
+.notice a,footer a{color:var(--sig);text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
-<body>
+<body data-page="home">
 
 <nav aria-label="Main">
   <a class="brand" href="#top" aria-label="Cadence Home Technology home">
@@ -354,12 +357,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:
         <h3>Home Wi-Fi and wired networks</h3>
         <p>The network everything else runs on.</p>
         <ul><li>Gateway, PoE switch and ceiling access points</li><li>Wired drops to TVs, offices and game rooms</li><li>Separate networks for guests and smart devices</li></ul>
+        <a class="guide" href="/home-networking-cypress-tx">Explore home networking</a>
       </article>
       <article class="card" id="whole-home-audio">
         <svg viewBox="0 0 52 52" style="color:var(--link)" aria-hidden="true"><circle cx="26" cy="26" r="16" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="26" cy="26" r="7" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="26" cy="26" r="2" fill="currentColor"/></svg>
         <h3>Whole-home audio</h3>
         <p>Music in every room you choose, from one app.</p>
         <ul><li>In-ceiling, in-wall and outdoor speakers</li><li>Kitchen, dining, baths, game room and patio</li><li>Soundbars for living rooms and bedrooms</li></ul>
+        <a class="guide" href="/whole-home-audio-cypress-tx">Plan your audio zones</a>
       </article>
       <article class="card" id="media-rooms">
         <svg viewBox="0 0 52 52" style="color:var(--link)" aria-hidden="true"><rect x="6" y="12" width="40" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M18 42h16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M10 40v-4M42 40v-4" stroke="currentColor" stroke-width="2.5"/></svg>
@@ -372,6 +377,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:
         <h3>Dedicated home theaters</h3>
         <p>A room set aside for movies, games and game day.</p>
         <ul><li>Projector or a very large screen, whichever fits the room</li><li>Surround sound designed around the space and seating</li><li>Lighting, controls and acoustics planned together</li></ul>
+        <a class="guide" href="/home-theater-cypress-tx">Explore home theater options</a>
       </article>
       <article class="card" id="outdoor-av">
         <svg viewBox="0 0 52 52" style="color:var(--link)" aria-hidden="true"><path d="M6 18 26 8l20 10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><rect x="14" y="20" width="24" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M10 18v26M42 18v26" stroke="currentColor" stroke-width="2.5"/></svg>
@@ -399,9 +405,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:
       <p class="lead">No hourly surprises. You see the full design and price before any work starts.</p>
     </div>
     <ol class="steps">
-      <li><div class="dot">1</div><h3>Free walkthrough</h3><p>We walk your home, learn how you use each room and test your Wi-Fi coverage. Theaters, media rooms and pre-wire projects get a full design, and the design fee is credited to your project.</p></li>
+      <li><div class="dot">1</div><h3>Free walkthrough</h3><p>We walk your home, learn how you use each room and test your Wi-Fi coverage. Detailed theater, media room and pre-wire designs are a separate paid step. We credit the fee toward your project if you proceed.</p></li>
       <li><div class="dot">2</div><h3>Proposal</h3><p>A system design with good, better and best options, the equipment list and a fixed price.</p></li>
-      <li><div class="dot">3</div><h3>Install</h3><p>We install your equipment, conceal the wiring and label the connections.</p></li>
+      <li><div class="dot">3</div><h3>Install</h3><p>We install your equipment, hide wiring where the room allows and label the connections.</p></li>
       <li><div class="dot">4</div><h3>Handoff</h3><p>We show you how to use your system and leave a reference sheet with your equipment and instructions.</p></li>
     </ol>
     <div class="questions" id="questions">
@@ -450,9 +456,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:
       <p class="story">Jordan brings a background in nursing and human development, and it shapes how we work with every family. We listen first, explain things in plain language, and design around how you actually live, not around a spec sheet.</p>
       <ul class="ref">
         <li>Fixed-price proposals with the full equipment list</li>
-        <li>Clean, concealed and labeled installs</li>
+        <li>Labeled connections and a plan for concealing wires</li>
         <li>Systems built on proven platforms like Sonos and UniFi</li>
-        <li>Locally owned and fully insured</li>
+        <li>Family owned and insured</li>
       </ul>
     </div>
     <div>
@@ -463,7 +469,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:
       <div class="area">
         <h3>Where we work</h3>
         <p>We focus on a small area so we can respond quickly and come back when you need us.</p>
-        <div class="towns"><span>Bridgeland</span><span>Cypress</span><span>Towne Lake</span><span>Fairfield</span><span>Hockley</span><span>Katy</span><span>Northwest Houston</span></div>
+        <div class="towns"><a href="/bridgeland">Bridgeland</a><span>Cypress</span><span>Towne Lake</span><span>Fairfield</span><span>Hockley</span><span>Katy</span><span>Northwest Houston</span></div>
       </div>
     </div>
   </div>
@@ -478,10 +484,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:
     </div>
     <noscript><p>Please call or email us using the links above to request a walkthrough.</p><style>#f{display:none}</style></noscript>
     <form id="f" method="post" action="/api/contact" novalidate>
-      <div class="f"><label for="nm">Name</label><input id="nm" name="name" autocomplete="name" required></div>
-      <div class="f"><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="email" required></div>
-      <div class="f"><label for="ph">Phone</label><input id="ph" name="phone" type="tel" autocomplete="tel"></div>
-      <div class="f"><label for="hd">Neighborhood</label><input id="hd" name="neighborhood" placeholder="e.g. Bridgeland, Parkland Village"></div>
+      <div class="f"><label for="nm">Name</label><input id="nm" name="name" maxlength="100" autocomplete="name" required></div>
+      <div class="f"><label for="em">Email</label><input id="em" name="email" maxlength="200" type="email" autocomplete="email" required></div>
+      <div class="f"><label for="ph">Phone</label><input id="ph" name="phone" maxlength="40" type="tel" autocomplete="tel"></div>
+      <div class="f"><label for="hd">Neighborhood</label><input id="hd" name="neighborhood" maxlength="120" placeholder="e.g. Bridgeland, Parkland Village"></div>
       <fieldset><legend>Interested in</legend>
         <div class="chips" id="chips">
           <label for="c0"><input type="checkbox" id="c0" name="interest" value="Network and Wi-Fi">Network and Wi-Fi</label>
@@ -493,7 +499,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:
         </div>
       </fieldset>
       <div class="hp" aria-hidden="true"><label for="ws">Website</label><input id="ws" name="website" tabindex="-1" autocomplete="off"></div>
-      <div class="f full"><label for="ms">Anything else?</label><textarea id="ms" name="message" placeholder="New build or existing home, rooms you're thinking about, timing"></textarea></div>
+      <div class="f full"><label for="ms">Anything else?</label><textarea id="ms" name="message" maxlength="4000" placeholder="New build or existing home, rooms you're thinking about, timing"></textarea></div>
+      <p class="notice">We’ll use your details to respond and plan your walkthrough. Please leave out passwords, access codes and payment details. Read our <a href="/privacy.html" target="_blank" rel="noopener">privacy policy</a> and <a href="/terms.html" target="_blank" rel="noopener">website terms</a>.</p>
       <button class="btn pri" type="submit" disabled>Request a walkthrough</button>
       <p class="msg" id="msg" role="status" aria-live="polite"></p>
     </form>
@@ -503,69 +510,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:
 <footer>
   <div class="wrap">
     <span>© <span id="yr">2026</span> Cadence Home Technology, a DBA of ILO Innovations LLC</span>
+    <span><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Website terms</a></span>
     <span>Cypress, Bridgeland, Hockley and northwest Houston · <a href="tel:+18329872187" style="color:#4fd6c8">(832) 987-2187</a> · <a href="mailto:hello@cadencehometech.com" style="color:#4fd6c8">hello@cadencehometech.com</a></span>
   </div>
 </footer>
 
-<script>
-{
-  // Play the gallery video only while it is on screen, and never for visitors who prefer reduced motion
-  const film = document.getElementById('film');
-  if (film && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
-    let byUs = false, stopped = false;
-    film.addEventListener('pause', () => { if (!byUs) stopped = true; byUs = false; });
-    film.addEventListener('play', () => { stopped = false; });
-    new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && !stopped) film.play().catch(() => {});
-      else if (!e.isIntersecting && !film.paused) { byUs = true; film.pause(); }
-    }, { threshold: .35 }).observe(film);
-  }
-}
-{
-  const g = document.getElementById('stars');
-  let s = 7;
-  const r = () => (s = s * 16807 % 2147483647) / 2147483647;
-  let h = '';
-  for (let n = 0; n < 60; n++) { const x = r()*1200, y = r()*200; if (x > 240 && x < 1060 && y > 80) continue; h += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(r()*1.3+.4).toFixed(1)}" opacity="${(r()*.6+.3).toFixed(2)}"/>`; }
-  g.innerHTML = h;
-
-  document.getElementById('yr').textContent = new Date().getFullYear();
-
-  const f = document.getElementById('f'), msg = document.getElementById('msg');
-  const btn = f.querySelector('button[type=submit]');
-  btn.disabled = false;
-  const say = (text, bad) => { msg.textContent = text; msg.classList.toggle('err', !!bad); };
-  f.addEventListener('submit', async e => {
-    e.preventDefault();
-    if (btn.disabled) return;
-    const d = new FormData(f);
-    const name = (d.get('name') || '').trim(), email = (d.get('email') || '').trim();
-    if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { say('Please add your name and a valid email so we can reach you.', true); return; }
-    const payload = {
-      name, email,
-      phone: d.get('phone') || '',
-      neighborhood: d.get('neighborhood') || '',
-      interests: d.getAll('interest'),
-      message: d.get('message') || '',
-      website: d.get('website') || ''
-    };
-    btn.disabled = true; btn.textContent = 'Sending…'; say('');
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 25000);
-    try {
-      const res = await fetch('/api/contact', { signal: controller.signal, method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-      const out = await res.json().catch(() => ({}));
-      if (!res.ok || !out.ok) throw new Error(out.error || 'Send failed');
-      f.reset();
-      say(`Thanks, ${name.split(' ')[0]}. Your request is in, and we'll reply by email to set up a walkthrough.`);
-    } catch (err) {
-      say('We couldn’t confirm your request. Please call (832) 987-2187 or email hello@cadencehometech.com.', true);
-    } finally {
-      clearTimeout(timeout);
-      btn.disabled = false; btn.textContent = 'Request a walkthrough';
-    }
-  });
-}
-</script>
+<script src="/metrics.js"></script>
+<script src="/home.js"></script>
 </body>
 </html>

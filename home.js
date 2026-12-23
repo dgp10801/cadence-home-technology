@@ -1,0 +1,58 @@
+{
+  // Play the gallery video only while it is on screen, and never for visitors who prefer reduced motion
+  const film = document.getElementById('film');
+  if (film && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    let byUs = false, stopped = false;
+    film.addEventListener('pause', () => { if (!byUs) stopped = true; byUs = false; });
+    film.addEventListener('play', () => { stopped = false; });
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !stopped) film.play().catch(() => {});
+      else if (!e.isIntersecting && !film.paused) { byUs = true; film.pause(); }
+    }, { threshold: .35 }).observe(film);
+  }
+}
+{
+  const g = document.getElementById('stars');
+  let s = 7;
+  const r = () => (s = s * 16807 % 2147483647) / 2147483647;
+  let h = '';
+  for (let n = 0; n < 60; n++) { const x = r()*1200, y = r()*200; if (x > 240 && x < 1060 && y > 80) continue; h += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(r()*1.3+.4).toFixed(1)}" opacity="${(r()*.6+.3).toFixed(2)}"/>`; }
+  g.innerHTML = h;
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  const f = document.getElementById('f'), msg = document.getElementById('msg');
+  const btn = f.querySelector('button[type=submit]');
+  btn.disabled = false;
+  const say = (text, bad) => { msg.textContent = text; msg.classList.toggle('err', !!bad); };
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (btn.disabled) return;
+    const d = new FormData(f);
+    const name = (d.get('name') || '').trim(), email = (d.get('email') || '').trim();
+    if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { say('Please add your name and a valid email so we can reach you.', true); return; }
+    const payload = {
+      name, email, source: f.dataset?.source,
+      phone: d.get('phone') || '',
+      neighborhood: d.get('neighborhood') || '',
+      interests: d.getAll('interest'),
+      message: d.get('message') || '',
+      website: d.get('website') || ''
+    };
+    btn.disabled = true; btn.textContent = 'Sending…'; say('');
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 25000);
+    try {
+      const res = await fetch('/api/contact', { signal: controller.signal, method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok || !out.ok) throw new Error(out.error || 'Send failed');
+      f.reset();
+      say(`Thanks, ${name.split(' ')[0]}. Your request is in, and we'll reply by email to set up a walkthrough.`);
+    } catch (err) {
+      say('We couldn’t confirm your request. Please call (832) 987-2187 or email hello@cadencehometech.com.', true);
+    } finally {
+      clearTimeout(timeout);
+      btn.disabled = false; btn.textContent = 'Request a walkthrough';
+    }
+  });
+}

@@ -59,16 +59,41 @@ function buildMessage(f, mailbox) {
   };
 }
 
+// Per-worker burst brake. Never persist addresses or log request bodies.
+const attempts = new Map();
+setInterval(() => {
+  for (const [key, value] of attempts) if (value.until <= Date.now()) attempts.delete(key);
+}, 60000).unref();
+function throttled(email) {
+  const now = Date.now();
+  for (const [key, value] of attempts) if (value.until <= now) attempts.delete(key);
+  if (attempts.size >= 1000) attempts.delete(attempts.keys().next().value);
+  const record = attempts.get(email) || { count: 0, until: now + 60000 };
+  attempts.set(email, record);
+  return ++record.count > 3;
+}
+
 app.http('contact', {
   methods: ['POST'],
   authLevel: 'anonymous',
   handler: async (request, context) => {
+    const invalid = { status: 400, jsonBody: { ok: false, error: 'Invalid request.' } };
+    if (request.headers.get('sec-fetch-site') === 'cross-site' ||
+        !/^application\/json(?:;|$)/i.test(request.headers.get('content-type') || '') ||
+        Number(request.headers.get('content-length')) > 32768) return invalid;
     let d;
-    try { d = await request.json(); } catch { return { status: 400, jsonBody: { ok: false, error: 'Invalid request.' } }; }
+    try {
+      const body = await request.text();
+      if (body.length > 32768) return invalid;
+      d = JSON.parse(body);
+    } catch { return { status: 400, jsonBody: { ok: false, error: 'Invalid request.' } }; }
 
     // Autofill and clock skew make elapsed time unreliable. Keep the honeypot,
     // but never tell a visitor that an unsent request succeeded.
-    if (!d || typeof d !== 'object' || Array.isArray(d) || d.website) {
+    if (!d || typeof d !== 'object' || Array.isArray(d) || d.website ||
+        Object.entries(LIMITS).some(([key, max]) => d[key] != null &&
+          (typeof d[key] !== 'string' || d[key].length > max)) ||
+        (d.interests != null && (!Array.isArray(d.interests) || d.interests.length > 12))) {
       return { status: 400, jsonBody: { ok: false, error: 'Invalid request.' } };
     }
 
@@ -84,6 +109,9 @@ app.http('contact', {
       return { status: 400, jsonBody: { ok: false, error: 'Please add your name and a valid email.' } };
     }
 
+    if (throttled(f.email.toLowerCase())) {
+      return { status: 429, jsonBody: { ok: false, error: 'Please wait a minute before retrying.' } };
+    }
     const env = process.env;
     if (!env.TENANT_ID || !env.CLIENT_ID || !env.CLIENT_SECRET || !env.MAILBOX) {
       context.error('Mail settings are missing.');
@@ -100,9 +128,12 @@ app.http('contact', {
         body: JSON.stringify(buildMessage(f, env.MAILBOX))
       });
       if (res.status !== 202) throw new Error(`sendMail failed: ${res.status}`);
+      if (['gbp','google','bing','other'].includes(d.source)) {
+        context.log('cadence.web accepted home ' + d.source);
+      }
       return { status: 200, jsonBody: { ok: true } };
     } catch (err) {
-      context.error(err.message);
+      context.error('Consultation mail was not confirmed.');
       return { status: 502, jsonBody: { ok: false, error: 'We could not send your request.' } };
     }
   }

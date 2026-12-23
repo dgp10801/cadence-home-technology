@@ -17,6 +17,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # Production still serves the base revision during a pull request.
+          # Website checks exercise the proposed sitemap and monitor separately.
+          ref: ${{ github.event.pull_request.base.sha || github.sha }}
           persist-credentials: false
       - name: Check production and record a baseline
         shell: bash
