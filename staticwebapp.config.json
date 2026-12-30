@@ -12,6 +12,19 @@
   },
   "routes": [
     {
+      "route": "/thank-you.html",
+      "redirect": "/thank-you",
+      "statusCode": 301
+    },
+    {
+      "route": "/thank-you",
+      "rewrite": "/thank-you.html",
+      "headers": {
+        "X-Robots-Tag": "noindex",
+        "Cache-Control": "no-store"
+      }
+    },
+    {
       "route": "/home-theater-cypress-tx.html",
       "redirect": "/home-theater-cypress-tx",
       "statusCode": 301

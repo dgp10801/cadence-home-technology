@@ -21,9 +21,9 @@ module.exports = async function checkAnalytics(browser) {
       }
       if (![origin, 'https://preview.invalid'].includes(url.origin)) return route.abort();
       const path = url.pathname;
-      if (path === '/' || path === '/bridgeland') return route.fulfill({
+      if (['/','/bridgeland','/thank-you'].includes(path)) return route.fulfill({
         headers:config.globalHeaders, contentType:'text/html',
-        body:fs.readFileSync(path === '/' ? 'index.html' : 'bridgeland.html')
+        body:fs.readFileSync(path === '/' ? 'index.html' : path.slice(1) + '.html')
       });
       if (['/analytics.js','/analytics.css','/home.js','/metrics.js','/pages.css'].includes(path))
         return route.fulfill({contentType:path.endsWith('css') ? 'text/css' : 'text/javascript',
@@ -73,14 +73,23 @@ module.exports = async function checkAnalytics(browser) {
     await page.locator('[type=submit]').click();
     await page.waitForFunction(() => document.querySelector('#msg').textContent.includes('confirm'));
     assert.ok(!(await events()).includes('generate_lead'));
-    await page.locator('[type=submit]').click();
-    await page.waitForFunction(() => document.querySelector('#msg').textContent.includes('Your request is in'));
     assert.deepEqual((await events()).sort(),['page_view','click_to_call','click_to_email','walkthrough_cta_click',
-      'view_gallery','select_service','generate_lead'].sort());
+      'view_gallery','select_service'].sort());
     assert.doesNotMatch(await page.evaluate(() => JSON.stringify(window.dataLayer)),/excluded|Private|example|mailto:|tel:/);
+    await page.locator('[type=submit]').click();
+    await page.waitForURL(origin + '/thank-you');
+    assert.deepEqual(await events(),['page_view','generate_lead']);
+    assert.equal(await page.evaluate(() => window.dataLayer.find(x=>x[0]==='set')[1].page_location),origin+'/thank-you');
+    assert.equal(await page.evaluate(() => sessionStorage.length),0);
+    assert.doesNotMatch(await page.evaluate(() => JSON.stringify(window.dataLayer)),/excluded|Private|example|mailto:|tel:/);
+    for (const visit of [() => page.reload(), () => page.goto(origin + '/thank-you?src=gbp')]) {
+      await visit();
+      assert.equal(await page.evaluate(() => typeof window.dataLayer),'undefined');
+      assert.equal(tags.length,2);
+    }
     // The stub does not emit Google's automatic form_start. No duplicate site event.
     await page.goto(origin + '/?q=privateSearch');
-    assert.equal(tags.length,1);
+    assert.equal(tags.length,2);
     assert.equal(await page.evaluate(() => typeof window.dataLayer),'undefined');
     assert.equal(await page.locator('[type=submit]').isEnabled(),true);
     await page.goto(origin + '/bridgeland?utm_source=facebook&utm_medium=social&utm_campaign=excluded');
@@ -94,7 +103,7 @@ module.exports = async function checkAnalytics(browser) {
     assert.equal(await page.evaluate(() => document.cookie),'');
     assert.equal(await page.evaluate(id => window['ga-disable-' + id],id),true);
     await page.reload();
-    assert.equal(tags.length,2);
+    assert.equal(tags.length,3);
     for (const signal of ['doNotTrack','globalPrivacyControl']) {
       await page.addInitScript(name => {
         Object.defineProperty(navigator,'doNotTrack',{value:name === 'doNotTrack' ? '1' : '0',configurable:true});
@@ -103,7 +112,7 @@ module.exports = async function checkAnalytics(browser) {
       }, signal);
       await page.goto(origin + '/');
       assert.equal(await panel.count(),0);
-      assert.equal(tags.length,2);
+      assert.equal(tags.length,3);
       assert.equal(await page.locator('[type=submit]').isEnabled(),true);
     }
     assert.deepEqual(errors,[]);

@@ -35,7 +35,7 @@ const {chromium}=require('playwright-core'),fs=require('node:fs'),assert=require
     assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://cadencehometech.com'+path);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,path);
     assert.equal(await page.evaluate(()=>document.cookie+localStorage.length+sessionStorage.length),'00');
-    if(path!=='/') assert.equal(await page.locator('nav a').last().getAttribute('href'),'https://preview.invalid/?src=gbp#contact');
+    if(path!=='/' && path!=='/thank-you') assert.equal(await page.locator('nav a').last().getAttribute('href'),'https://preview.invalid/?src=gbp#contact');
   }
   await page.goto('https://preview.invalid/?src=gbp');
   await page.evaluate(()=>{
@@ -53,18 +53,19 @@ const {chromium}=require('playwright-core'),fs=require('node:fs'),assert=require
   await page.waitForFunction(()=>document.querySelector('#msg').textContent.includes('confirm'));
   assert.equal(await page.locator('#ms').inputValue(),'Test only');
   await page.locator('[type=submit]').click();
-  await page.waitForFunction(()=>document.querySelector('#msg').textContent.includes('Your request is in'));
-  assert.equal(await page.locator('#ms').inputValue(),'');
+  await page.waitForURL('https://preview.invalid/thank-you');
+  assert.equal(await page.locator('.kicker').innerText().then(t=>t.toLowerCase()),'walkthrough request received');
+  assert.equal(await page.locator('#analytics-choice').count(),0);
   assert.equal(posts.length,2);
   assert.equal(posts[1].source,'gbp');
-  assert.equal(events.length,pages.size+3);
+  assert.equal(events.length,pages.size+2);
   assert.deepEqual(events.slice(-2).map(x=>x.event),['phone','email']);
   assert.ok(events.every(x=>x.source==='gbp' && Object.keys(x).length===3));
   assert.doesNotMatch(JSON.stringify(events),/excluded|Test|example/);
   await page.addInitScript(()=>Object.defineProperty(navigator,'globalPrivacyControl',{value:true}));
-  await page.reload();
+  await page.goto('https://preview.invalid/');
   assert.equal(await page.locator('#f').getAttribute('data-source'),null);
-  assert.equal(events.length,pages.size+3);
+  assert.equal(events.length,pages.size+2);
   assert.equal(await page.locator('button[type=submit]').isEnabled(),true);
   assert.deepEqual(posts[1].interests,['Whole-home audio']);
   // Each guide must be reachable from the header, including on small phones.
@@ -86,6 +87,7 @@ const {chromium}=require('playwright-core'),fs=require('node:fs'),assert=require
   await page.waitForURL('**/#services');
   assert.equal(await panel.isVisible(),false);
   for(const {route} of routes){
+    if(route==='/thank-you') continue;
     await page.goto('https://preview.invalid/');
     await toggle.click();
     await panel.locator('a[href="'+route+'"]').click();

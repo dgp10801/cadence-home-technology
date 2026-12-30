@@ -46,15 +46,17 @@
       const res = await fetch('/api/contact', { signal: controller.signal, method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
       const out = await res.json().catch(() => ({}));
       if (!res.ok || !out.ok) throw new Error(out.error || 'Send failed');
-      f.reset();
-      f.dispatchEvent?.(new Event('walkthrough-accepted'));
-      say(`Thanks, ${name.split(' ')[0]}. Your request is in, and we'll reply by email to set up a walkthrough.`);
     } catch (err) {
       say('We couldn’t confirm your request. Please call (832) 987-2187 or email hello@cadencehometech.com.', true);
+      return;
     } finally {
       clearTimeout(timeout);
       btn.disabled = false; btn.textContent = 'Request a walkthrough';
     }
+    f.reset();
+    say(`Thanks, ${name.split(' ')[0]}. Your request is in, and we'll reply by email to set up a walkthrough.`);
+    f.dispatchEvent(new Event('walkthrough-accepted'));
+    location.assign('/thank-you');
   });
 }
 

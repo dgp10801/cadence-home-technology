@@ -60,10 +60,22 @@
     return params;
   }
 
+  // Carry only an expiry across the successful redirect. A shared link or
+  // refresh must not load the conversion tag. No contact details are stored.
+  const receiptKey = 'cadence.walkthrough.until';
+  const confirmation = document.body.dataset.page === 'thank-you';
+  let accepted = false;
+  if (confirmation) {
+    try {
+      accepted = Number(sessionStorage.getItem(receiptKey)) > Date.now();
+      sessionStorage.removeItem(receiptKey);
+    } catch { accepted = false; }
+  }
+
   let loaded = false;
   function gtag() { window.dataLayer.push(arguments); }
   function enable() {
-    if (blocked() || preference() !== true) return;
+    if (blocked() || preference() !== true || (confirmation && !accepted)) return;
     // Enhanced measurement reads search terms directly from location, even
     // with a canonical page_location. Cadence has no search page.
     const names = [...new URLSearchParams(location.search).keys()];
@@ -86,6 +98,7 @@
     });
     gtag('js', new Date());
     track('page_view');
+    if (accepted) track('generate_lead');
     const tag = document.createElement('script');
     tag.async = true;
     tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + tagId;
@@ -121,7 +134,9 @@
           track('select_service', { service:services.get(target.id) });
       });
       form.addEventListener('walkthrough-accepted', () => {
-        track('generate_lead');
+        if (blocked() || preference() !== true) return;
+        try { sessionStorage.setItem(receiptKey, String(Date.now() + 60000)); }
+        catch { track('generate_lead'); }
       });
     }
     const gallery = document.getElementById('gallery');

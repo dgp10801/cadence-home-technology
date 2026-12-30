@@ -74,17 +74,20 @@ test('walkthrough form clears only on acceptance and ignores duplicate submits i
   for (const status of [202, 503]) {
     const { calls, submit } = fixture({ status });
     let listener, resets = 0;
+    const actions = [];
     const button = { disabled: true };
     const msg = { classList: { toggle() {} } };
     const f = {
       addEventListener: (event, cb) => { if (event === 'submit') listener = cb; },
-      querySelector: () => button, reset: () => resets++
+      querySelector: () => button, reset: () => resets++,
+      dispatchEvent: event => actions.push(event.type)
     };
     const elements = { f, msg, yr: {}, stars: {} };
     vm.runInNewContext(script, {
       document: { getElementById: id => elements[id] },
       FormData: class { get(k) { return customer[k]; } getAll() { return ['Whole-home audio']; } },
-      AbortController, setTimeout, clearTimeout,
+      AbortController, setTimeout, clearTimeout, Event,
+      location: { assign: url => actions.push(url) },
       fetch: async (url, options) => {
         assert.equal(url, '/api/contact');
         const res = await submit(JSON.parse(options.body));
@@ -96,6 +99,7 @@ test('walkthrough form clears only on acceptance and ignores duplicate submits i
     assert.equal(calls.length, 1);
     assert.equal(button.disabled, false);
     assert.equal(resets, status === 202 ? 1 : 0);
+    assert.deepEqual(actions, status === 202 ? ['walkthrough-accepted','/thank-you'] : []);
     assert.match(msg.textContent, status === 202 ? /Your request is in/ : /couldn’t confirm/);
   }
 });
@@ -170,7 +174,7 @@ test('analytics accepts only known labels and cannot record a forged acceptance'
 test('service routes, home links, metadata and sitemap agree', () => {
   const config=JSON.parse(read('staticwebapp.config.json'));
   const origin='https://cadencehometech.com';
-  const routes=config.routes.filter(r=>r.rewrite);
+  const routes=config.routes.filter(r=>r.rewrite && r.route!=='/thank-you');
   const sitemap=read('sitemap.xml');
   assert.equal(routes.length,4);
   for (const {route,rewrite} of routes) {
@@ -184,4 +188,12 @@ test('service routes, home links, metadata and sitemap agree', () => {
     assert.ok(config.routes.some(r=>r.route===rewrite && r.redirect===route));
     assert.doesNotMatch(page,/aggregateRating|testimonial|fully insured/i);
   }
+});
+
+test('walkthrough confirmation has a stable, unlisted URL', () => {
+  const {routes}=JSON.parse(read('staticwebapp.config.json'));
+  assert.ok(routes.some(r=>r.route==='/thank-you' && r.rewrite==='/thank-you.html'));
+  assert.ok(routes.some(r=>r.route==='/thank-you.html' && r.redirect==='/thank-you'));
+  assert.match(read('thank-you.html'), /name="robots" content="noindex"/);
+  assert.doesNotMatch(read('sitemap.xml')+html, /thank-you/);
 });
