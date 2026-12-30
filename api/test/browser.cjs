@@ -98,7 +98,7 @@ const {chromium}=require('playwright-core'),fs=require('node:fs'),assert=require
     }
     await page.waitForURL('https://preview.invalid'+route);
     if(route.endsWith('-cypress-tx'))
-      assert.match(await page.locator('h1').innerText(),/in Cypress, Texas and the surrounding area$/);
+      assert.match(await page.locator('h1').textContent(),/in Cypress, Texas and the surrounding area$/);
     assert.equal(await page.locator('h1').count(),1);
   }
   assert.deepEqual(errors,[]);
