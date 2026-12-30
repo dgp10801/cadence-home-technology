@@ -15,7 +15,7 @@ const {chromium}=require('playwright-core'),fs=require('node:fs'),assert=require
     const url=new URL(req.url()), path=url.pathname;
     if(url.origin!=='https://preview.invalid') return route.abort();
     if(pages.has(path)) return route.fulfill({headers:config.globalHeaders,contentType:'text/html',body:fs.readFileSync(pages.get(path))});
-    if(['/metrics.js','/home.js','/pages.css'].includes(path))
+    if(['/metrics.js','/analytics.js','/analytics.css','/home.js','/pages.css'].includes(path))
       return route.fulfill({contentType:path.endsWith('.css')?'text/css':'text/javascript',body:fs.readFileSync(path.slice(1))});
     if(path==='/api/metrics'){
       events.push(req.postDataJSON());
@@ -98,5 +98,6 @@ const {chromium}=require('playwright-core'),fs=require('node:fs'),assert=require
   assert.deepEqual(overflow,[]);
   await page.close();
  }
+ await require('./analytics.cjs')(browser);
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})
