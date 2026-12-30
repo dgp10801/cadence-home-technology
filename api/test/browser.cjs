@@ -68,7 +68,7 @@ const {chromium}=require('playwright-core'),fs=require('node:fs'),assert=require
   assert.equal(events.length,pages.size+2);
   assert.equal(await page.locator('button[type=submit]').isEnabled(),true);
   assert.deepEqual(posts[1].interests,['Whole-home audio']);
-  // Each guide must be reachable from the header, including on small phones.
+  // Keep service pages in the menu and the neighborhood guide in the footer.
   const toggle=page.locator('#site-menu summary');
   const panel=page.locator('.menu-panel');
   await page.goto('https://preview.invalid/');
@@ -89,9 +89,16 @@ const {chromium}=require('playwright-core'),fs=require('node:fs'),assert=require
   for(const {route} of routes){
     if(route==='/thank-you') continue;
     await page.goto('https://preview.invalid/');
-    await toggle.click();
-    await panel.locator('a[href="'+route+'"]').click();
+    if(route==='/bridgeland'){
+      assert.equal(await page.locator('nav a[href="/bridgeland"]').count(),0);
+      await page.locator('footer a[href="/bridgeland"]').click();
+    }else{
+      await toggle.click();
+      await panel.locator('a[href="'+route+'"]').click();
+    }
     await page.waitForURL('https://preview.invalid'+route);
+    if(route.endsWith('-cypress-tx'))
+      assert.match(await page.locator('h1').innerText(),/in Cypress, Texas and the surrounding area$/);
     assert.equal(await page.locator('h1').count(),1);
   }
   assert.deepEqual(errors,[]);
