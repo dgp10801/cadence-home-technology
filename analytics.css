@@ -1,0 +1,20 @@
+#analytics-settings {
+  border:0; background:none; color:#4fd6c8; font:inherit; cursor:pointer;
+  padding:0; text-decoration:underline; text-underline-offset:3px;
+}
+#analytics-choice {
+  position:fixed; z-index:100; bottom:max(12px,env(safe-area-inset-bottom)); left:12px;
+  width:min(390px,100vw - 24px); max-height:65dvh; overflow:auto; padding:18px;
+  color:#fcfbff; background:#2a2446; border:1px solid #655e82; border-radius:16px;
+  box-shadow:0 8px 32px #13101d40; font:15px/1.45 Inter,system-ui,sans-serif;
+}
+#analytics-choice strong { font-size:17px }
+#analytics-choice p { color:#ece8f6; margin:6px 0 14px; font:inherit }
+#analytics-choice a { color:#4fd6c8; text-decoration:underline; text-underline-offset:3px }
+#analytics-choice div { display:flex; gap:10px }
+#analytics-choice button {
+  flex:1; border-radius:24px; border:1px solid #4fd6c8; min-height:44px; cursor:pointer;
+  font:inherit; font-weight:600; background:#2a2446; color:#4fd6c8;
+}
+#analytics-choice button:is(:hover,:focus-visible) { background:#4fd6c8; color:#241e3d }
+#analytics-choice :focus-visible, #analytics-settings:focus-visible { outline:2px solid white; outline-offset:3px }

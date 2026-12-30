@@ -68,7 +68,7 @@ a preview. Merging to main deploys the live domain.
 
 ### Measuring inquiries
 
-The site uses same-origin events without analytics cookies or client IDs. Browsers exposing
+The Azure counters use same-origin events without analytics cookies or client IDs. Browsers exposing
 Global Privacy Control or Do Not Track are excluded. Optional source tag for the Google
 Business Profile website link after approval: https://cadencehometech.com/?src=gbp
 The source label follows internal links. Untagged traffic without a known referrer is other.
@@ -94,3 +94,41 @@ Event labels are fixed. No form values, raw referrers or raw query strings are i
 these events. Platform request logs are separate. Review retention and avoid personal
 data in URLs. The contact burst limit is local to a worker, so it cannot stop distributed
 abuse. Monitor volume and add edge controls if needed.
+
+### Optional Google Analytics 4
+
+The Google tag `GTM-5CS3C9VT` initializes the GA4 stream `G-PQZM5KK91P` automatically.
+Use the supplied gtag.js loader once. A second config or GTM snippet can duplicate events.
+Only the canonical HTTPS site can load the Google tag. Preview deployments and local
+builds never send GA4 traffic. Do not put an API secret or Google credentials in the site.
+
+1. Use the Cadence property and web stream for `https://cadencehometech.com` (Central time, USD).
+   Leave Form interactions enabled for
+   `form_start`. The site explicitly sends one page view and suppresses the automatic load
+   event before tag initialization. Disable Site search and history-based page views in
+   Admin if available. The site skips GA4 on URLs with search parameters. Keep user-provided data collection,
+   Google signals and advertising features off. Enable email redaction in the web stream.
+2. Mark `generate_lead` as a key event. For service breakdowns register the event-scoped
+   custom dimension `service`. Keep `form_submit` out of key events.
+3. Run `node --test api/test/*.test.cjs` and `node api/test/browser.cjs` with Playwright Core
+   installed and CHROME_BIN set if needed. Browser tests intercept all requests, using a
+   stubbed Google tag and simulated contact responses. Check the diff and preview before release.
+4. On production check that no Google Analytics tag loads before Allow. Use a clean browser,
+   grant consent and check Realtime for a single page view, a walkthrough click and a
+   gallery view. Verify withdrawal in Analytics settings. Confirm a real lead against the
+   inbox with the next customer inquiry. Never send a test inquiry without authorization.
+5. For team devices choose Decline in each regular browser. This excludes the browser
+   from GA4 for 180 days. For network-wide exclusions, configure and test a GA4 internal
+   traffic filter using verified office IPs in Admin before activating it. Azure counts
+   remain independent. Global Privacy Control and Do Not Track suppress both systems.
+
+The site sends one `page_view` per consented page load, `view_gallery` on first visibility,
+`click_to_call` and `click_to_email` on link clicks, `walkthrough_cta_click` on contact links,
+`form_start` through enhanced measurement, `select_service` with a fixed service label per selection, and
+`generate_lead` only after the contact API confirms acceptance. A lead does not prove inbox
+delivery, qualification or a booked walkthrough. Only compare consented traffic in GA4.
+
+Use `?src=gbp` for the Business Profile. Other examples include
+`?utm_source=facebook&utm_medium=social&utm_campaign=launch`. Extend the fixed lists in
+`attribution()` for new campaigns. Do not use customer data in tags. Page URLs are canonical,
+referrers are restricted to known origins and unrecognized campaign names are omitted.
