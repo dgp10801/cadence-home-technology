@@ -1,9 +1,8 @@
 const fs = require('node:fs');
 const assert = require('node:assert/strict');
 const origin = 'https://cadencehometech.com';
-const id = 'G-0123456789';
+const id = 'G-PQZM5KK91P';
 const config = JSON.parse(fs.readFileSync('staticwebapp.config.json'));
-const code = fs.readFileSync('analytics.js','utf8').replace(/const id = '[^']*';/, "const id = '" + id + "';");
 
 module.exports = async function checkAnalytics(browser) {
   for (const width of [320, 1440]) {
@@ -28,7 +27,7 @@ module.exports = async function checkAnalytics(browser) {
       });
       if (['/analytics.js','/analytics.css','/home.js','/metrics.js','/pages.css'].includes(path))
         return route.fulfill({contentType:path.endsWith('css') ? 'text/css' : 'text/javascript',
-          body:path === '/analytics.js' ? code : fs.readFileSync(path.slice(1))});
+          body:fs.readFileSync(path.slice(1))});
       if (path === '/api/contact') return route.fulfill({json:{ok:++attempts > 1}, status:attempts > 1 ? 200 : 503});
       if (path === '/api/metrics') return route.fulfill({status:204});
       return route.abort();
@@ -49,8 +48,11 @@ module.exports = async function checkAnalytics(browser) {
     await page.locator('#analytics-settings').click();
     await panel.getByText('Allow').click();
     await page.waitForFunction(() => document.cookie.includes('_ga=test'));
-    assert.deepEqual(tags,['https://www.googletagmanager.com/gtag/js?id=' + id]);
-    const options = await page.evaluate(() => window.dataLayer.find(x=>x[0]==='config')[2]);
+    assert.deepEqual(tags,['https://www.googletagmanager.com/gtag/js?id=GTM-5CS3C9VT']);
+    const options = await page.evaluate(() => window.dataLayer.find(x=>x[0]==='set')[1]);
+    assert.deepEqual(await page.evaluate(() => window.dataLayer.slice(0,4).map(x=>x[0])),
+      ['consent','set','js','event']);
+    assert.equal(await page.evaluate(() => window.dataLayer.find(x=>x[0]==='event')[2].send_to),id);
     assert.equal(options.page_location,origin + '/');
     assert.equal(options.campaign_name,'business_profile');
     assert.equal(options.send_page_view,false);
@@ -74,12 +76,17 @@ module.exports = async function checkAnalytics(browser) {
     await page.locator('[type=submit]').click();
     await page.waitForFunction(() => document.querySelector('#msg').textContent.includes('Your request is in'));
     assert.deepEqual((await events()).sort(),['page_view','click_to_call','click_to_email','walkthrough_cta_click',
-      'view_gallery','form_start','select_service','generate_lead'].sort());
+      'view_gallery','select_service','generate_lead'].sort());
     assert.doesNotMatch(await page.evaluate(() => JSON.stringify(window.dataLayer)),/excluded|Private|example|mailto:|tel:/);
+    // The stub does not emit Google's automatic form_start. No duplicate site event.
+    await page.goto(origin + '/?q=privateSearch');
+    assert.equal(tags.length,1);
+    assert.equal(await page.evaluate(() => typeof window.dataLayer),'undefined');
+    assert.equal(await page.locator('[type=submit]').isEnabled(),true);
     await page.goto(origin + '/bridgeland?utm_source=facebook&utm_medium=social&utm_campaign=excluded');
     assert.ok(await panel.isHidden());
     assert.deepEqual(await events(),['page_view']);
-    const campaign = await page.evaluate(() => window.dataLayer.find(x=>x[0]==='config')[2]);
+    const campaign = await page.evaluate(() => window.dataLayer.find(x=>x[0]==='set')[1]);
     assert.equal(campaign.campaign_source,'facebook');
     assert.ok(!JSON.stringify(campaign).includes('excluded'));
     await page.locator('#analytics-settings').click();

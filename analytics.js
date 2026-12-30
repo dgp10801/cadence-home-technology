@@ -1,6 +1,8 @@
-// Public GA4 web stream. Leave empty until the production stream is configured.
+// The supplied Google tag initializes its linked GA4 destination automatically.
+// Keep a single loader. The G- ID scopes event routing, opt-out and cookie cleanup.
 (() => {
-  const id = '';
+  const tagId = 'GTM-5CS3C9VT';
+  const id = 'G-PQZM5KK91P';
   if (!/^G-[A-Z0-9]{10}$/.test(id) || location.origin !== 'https://cadencehometech.com') return;
 
   const key = 'cadence.analytics.v1';
@@ -62,6 +64,10 @@
   function gtag() { window.dataLayer.push(arguments); }
   function enable() {
     if (blocked() || preference() !== true) return;
+    // Enhanced measurement reads search terms directly from location, even
+    // with a canonical page_location. Cadence has no search page.
+    const names = [...new URLSearchParams(location.search).keys()];
+    if (names.some(name => /^(q|s|search|query|keyword)$/i.test(name))) return;
     window[disabled] = false;
     if (loaded) {
       gtag('consent','update',{ analytics_storage:'granted' });
@@ -72,16 +78,17 @@
     gtag('consent','default',{
       analytics_storage:'granted', ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied'
     });
-    gtag('js', new Date());
-    gtag('config', id, {
+    // Set before js so the container's automatic initialization sees these values.
+    gtag('set', {
       ...attribution(), allow_google_signals:false, allow_ad_personalization_signals:false,
       cookie_expires:lifetime, cookie_update:false, cookie_flags:'SameSite=Lax;Secure',
       send_page_view:false
     });
+    gtag('js', new Date());
     track('page_view');
     const tag = document.createElement('script');
     tag.async = true;
-    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + tagId;
     document.head.append(tag);
     listen();
   }
@@ -105,18 +112,16 @@
     });
     const form = document.getElementById('f');
     if (form) {
+      // The web stream already emits form_start. Only confirmed requests are leads.
       const services = new Map([['c0','wifi'],['c1','whole_home_audio'],['c2','media_room'],
         ['c3','dedicated_theater'],['c4','patio_av'],['c5','pre_drywall']]);
-      let started = false;
       form.addEventListener('input', ({target}) => {
         if (target.name === 'website') return;
-        if (!started) { track('form_start'); started = true; }
         if (target.checked && services.has(target.id))
           track('select_service', { service:services.get(target.id) });
       });
       form.addEventListener('walkthrough-accepted', () => {
         track('generate_lead');
-        started = false;
       });
     }
     const gallery = document.getElementById('gallery');

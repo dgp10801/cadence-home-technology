@@ -97,19 +97,22 @@ abuse. Monitor volume and add edge controls if needed.
 
 ### Optional Google Analytics 4
 
-Keep the web stream ID in `analytics.js` empty until the Cadence property is ready.
+The Google tag `GTM-5CS3C9VT` initializes the GA4 stream `G-PQZM5KK91P` automatically.
+Use the supplied gtag.js loader once. A second config or GTM snippet can duplicate events.
 Only the canonical HTTPS site can load the Google tag. Preview deployments and local
 builds never send GA4 traffic. Do not put an API secret or Google credentials in the site.
 
 1. Use the Cadence property and web stream for `https://cadencehometech.com` (Central time, USD).
-   Disable enhanced measurement, especially form interactions and history page views, to avoid
-   duplicate events and collecting raw form metadata. Keep user-provided data collection,
+   Leave Form interactions enabled for
+   `form_start`. The site explicitly sends one page view and suppresses the automatic load
+   event before tag initialization. Disable Site search and history-based page views in
+   Admin if available. The site skips GA4 on URLs with search parameters. Keep user-provided data collection,
    Google signals and advertising features off. Enable email redaction in the web stream.
 2. Mark `generate_lead` as a key event. For service breakdowns register the event-scoped
-   custom dimension `service`. Replace the empty ID with the stream's public G- identifier.
+   custom dimension `service`. Keep `form_submit` out of key events.
 3. Run `node --test api/test/*.test.cjs` and `node api/test/browser.cjs` with Playwright Core
    installed and CHROME_BIN set if needed. Browser tests intercept all requests, using a
-   dummy stream and simulated contact responses. Check the diff and preview before release.
+   stubbed Google tag and simulated contact responses. Check the diff and preview before release.
 4. On production check that no Google Analytics tag loads before Allow. Use a clean browser,
    grant consent and check Realtime for a single page view, a walkthrough click and a
    gallery view. Verify withdrawal in Analytics settings. Confirm a real lead against the
@@ -121,7 +124,7 @@ builds never send GA4 traffic. Do not put an API secret or Google credentials in
 
 The site sends one `page_view` per consented page load, `view_gallery` on first visibility,
 `click_to_call` and `click_to_email` on link clicks, `walkthrough_cta_click` on contact links,
-`form_start` on first input, `select_service` with a fixed service label per selection, and
+`form_start` through enhanced measurement, `select_service` with a fixed service label per selection, and
 `generate_lead` only after the contact API confirms acceptance. A lead does not prove inbox
 delivery, qualification or a booked walkthrough. Only compare consented traffic in GA4.
 
