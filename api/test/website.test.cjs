@@ -76,13 +76,17 @@ test('walkthrough form clears only on acceptance and ignores duplicate submits i
     let listener, resets = 0;
     const actions = [];
     const button = { disabled: true };
-    const msg = { classList: { toggle() {} } };
+    const msg = { focus() {}, classList: { toggle() {} } };
     const f = {
       addEventListener: (event, cb) => { if (event === 'submit') listener = cb; },
       querySelector: () => button, reset: () => resets++,
       dispatchEvent: event => actions.push(event.type)
     };
     const elements = { f, msg, yr: {}, stars: {} };
+    for (const [id, value] of [['nm', customer.name], ['em', customer.email]]) {
+      elements[id] = { value, removeAttribute() {} };
+      elements[id + '-error'] = {};
+    }
     vm.runInNewContext(script, {
       document: { getElementById: id => elements[id] },
       FormData: class { get(k) { return customer[k]; } getAll() { return ['Whole-home audio']; } },

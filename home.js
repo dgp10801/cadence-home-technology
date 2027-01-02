@@ -25,12 +25,40 @@
   const btn = f.querySelector('button[type=submit]');
   btn.disabled = false;
   const say = (text, bad) => { msg.textContent = text; msg.classList.toggle('err', !!bad); };
+  const rules = [
+    ['nm', value => value.trim() ? '' : 'Enter your name.'],
+    ['em', value => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim())
+      ? '' : 'Enter an email address in the format name@example.com.']
+  ];
+  function validate([id, check]) {
+    const field = document.getElementById(id);
+    const error = document.getElementById(id + '-error');
+    const message = check(field.value);
+    error.textContent = message;
+    error.hidden = !message;
+    if (message) {
+      field.setAttribute('aria-invalid', 'true');
+      field.setAttribute('aria-describedby', error.id);
+      return field;
+    }
+    field.removeAttribute('aria-invalid');
+    field.removeAttribute('aria-describedby');
+  }
+  f.addEventListener('input', ({target}) => {
+    const rule = rules.find(([id]) => id === target.id);
+    if (rule && target.hasAttribute('aria-invalid')) validate(rule);
+  });
   f.addEventListener('submit', async e => {
     e.preventDefault();
     if (btn.disabled) return;
+    const firstError = rules.map(validate).find(Boolean);
+    if (firstError) {
+      say('');
+      firstError.focus();
+      return;
+    }
     const d = new FormData(f);
     const name = (d.get('name') || '').trim(), email = (d.get('email') || '').trim();
-    if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { say('Please add your name and a valid email so we can reach you.', true); return; }
     const payload = {
       name, email, source: f.dataset?.source,
       phone: d.get('phone') || '',
@@ -48,6 +76,7 @@
       if (!res.ok || !out.ok) throw new Error(out.error || 'Send failed');
     } catch (err) {
       say('We couldn’t confirm your request. Please call (832) 987-2187 or email hello@cadencehometech.com.', true);
+      msg.focus();
       return;
     } finally {
       clearTimeout(timeout);

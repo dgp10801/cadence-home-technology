@@ -40,13 +40,28 @@ module.exports = async function checkAnalytics(browser) {
     assert.ok(await panel.isVisible());
     const rect = await panel.boundingBox();
     assert.ok(rect.x >= 0 && rect.x + rect.width <= width && rect.y + rect.height <= 800);
+    assert.ok(await panel.evaluate(e=>getComputedStyle(e).position==='static' &&
+      e.getBoundingClientRect().bottom<=document.querySelector('nav').getBoundingClientRect().top));
+    // A fresh visitor must be able to reach the form and footer before choosing.
+    for (const selector of ['.ctas .pri','#em','#ph','footer a[href^="mailto:"]']) {
+      await page.locator(selector).focus();
+      assert.ok(await page.locator(selector).evaluate(e=>{
+        const r=e.getBoundingClientRect();
+        return r.bottom>0 && r.top<innerHeight && r.top>=document.querySelector('#analytics-choice').getBoundingClientRect().bottom;
+      }),selector);
+    }
     assert.equal(await page.evaluate(() => localStorage.length),0);
     await panel.getByText('Decline').click();
     await page.reload();
     assert.ok(await panel.isHidden());
     assert.deepEqual(tags,[]);
     await page.locator('#analytics-settings').click();
+    assert.ok(await panel.getByText('Decline').evaluate(e=>e===document.activeElement));
     await panel.getByText('Allow').click();
+    assert.ok(await page.locator('#analytics-settings:focus').evaluate(e=>{
+      const r=e.getBoundingClientRect();
+      return r.top>=0 && r.bottom<=innerHeight;
+    }));
     await page.waitForFunction(() => document.cookie.includes('_ga=test'));
     assert.deepEqual(tags,['https://www.googletagmanager.com/gtag/js?id=GTM-5CS3C9VT']);
     const options = await page.evaluate(() => window.dataLayer.find(x=>x[0]==='set')[1]);

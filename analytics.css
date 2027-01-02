@@ -1,19 +1,36 @@
+/* Shared keyboard navigation, including when analytics is disabled. */
+.skip-link {
+  position:absolute; top:8px; left:8px; z-index:101; padding:10px 16px;
+  color:#fff; background:#241e3d; max-width:calc(100% - 16px);
+  transform:translateY(calc(-100% - 16px));
+}
+.skip-link:focus { transform:none; outline:3px solid #4fd6c8; outline-offset:2px }
+main:focus-visible { outline:3px solid currentColor; outline-offset:-3px }
+footer, nav, #analytics-choice { overflow-wrap:anywhere }
+footer a:focus-visible, nav a:focus-visible { outline:3px solid #4fd6c8; outline-offset:3px }
+@media (forced-colors:active) {
+  :focus-visible { outline:3px solid Highlight !important }
+}
 #analytics-settings {
   border:0; background:none; color:#4fd6c8; font:inherit; cursor:pointer;
   padding:0; text-decoration:underline; text-underline-offset:3px;
 }
 #analytics-choice {
-  position:fixed; z-index:100; bottom:max(12px,env(safe-area-inset-bottom)); left:12px;
-  width:min(390px,100vw - 24px); max-height:65dvh; overflow:auto; padding:18px;
-  color:#fcfbff; background:#2a2446; border:1px solid #655e82; border-radius:16px;
-  box-shadow:0 8px 32px #13101d40; font:15px/1.45 Inter,system-ui,sans-serif;
+  /* Keep controls and keyboard focus clear at any zoom or viewport height. */
+  position:static; padding:14px max(5vw,16px);
+  color:#fcfbff; background:#1d1834; border-bottom:1px solid #655e82;
+  font:15px/1.45 Inter,system-ui,sans-serif;
 }
+#analytics-choice:not([hidden]) {
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px 28px;
+}
+#analytics-choice section { flex:1 1 440px; min-width:0 }
 #analytics-choice strong { font-size:17px }
-#analytics-choice p { color:#ece8f6; margin:6px 0 14px; font:inherit }
+#analytics-choice p { color:#ece8f6; margin:3px 0 0; font:inherit }
 #analytics-choice a { color:#4fd6c8; text-decoration:underline; text-underline-offset:3px }
-#analytics-choice div { display:flex; gap:10px }
+#analytics-choice div { display:flex; flex:0 1 270px; flex-wrap:wrap; gap:10px }
 #analytics-choice button {
-  flex:1; border-radius:24px; border:1px solid #4fd6c8; min-height:44px; cursor:pointer;
+  flex:1 1 96px; border-radius:24px; border:1px solid #4fd6c8; min-height:44px; cursor:pointer;
   font:inherit; font-weight:600; background:#2a2446; color:#4fd6c8;
 }
 #analytics-choice button:is(:hover,:focus-visible) { background:#4fd6c8; color:#241e3d }

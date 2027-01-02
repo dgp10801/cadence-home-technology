@@ -121,8 +121,8 @@ a{color:var(--link)}
 nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px max(5vw,16px);background:var(--dusk);color:var(--on)}
 .brand{display:flex;align-items:center;gap:10px;color:var(--on);text-decoration:none}
 .brand .wm{display:flex;flex-direction:column;align-items:center;gap:4px}
-.brand b{font-family:Urbanist,Inter,system-ui,sans-serif;font-size:20px;font-weight:700;line-height:1;letter-spacing:.16em;margin-right:-.16em}
-.brand .wm span{font-size:11px;font-weight:600;letter-spacing:.28em;margin-right:-.28em;color:#cfc8e6}
+.brand b{font-family:Urbanist,Inter,system-ui,sans-serif;font-size:20px;font-weight:700;line-height:1;letter-spacing:.16em}
+.brand .wm span{font-size:11px;font-weight:600;letter-spacing:.28em;color:#cfc8e6}
 .links{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
 .links a{color:#e3def3;text-decoration:none;font-size:15px}
 .links a:hover,.menu summary:hover,.menu[open] summary{color:#fff}
@@ -141,8 +141,9 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-
 .compact,.menu-panel .btn{display:none}
 @media (max-width:940px){
   .links>a:not(.btn),.menu .wide{display:none}
+  .links{margin-left:auto;justify-content:flex-end}
   .compact{display:block}
-  .menu summary{border:1px solid #716796;padding:0 16px;border-radius:999px;font-weight:600}
+  .menu summary{border:1px solid #9084bf;padding:0 16px;border-radius:999px;font-weight:600}
   .menu-panel{left:auto;right:0;width:min(330px,90vw)}
 }
 @media (max-width:600px){
@@ -153,7 +154,7 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;font:600 16px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer}
 .btn.pri{background:var(--sig);color:#10202a}
 .btn.pri:hover{background:#7ee6dc}
-.btn.ghost{color:var(--on);box-shadow:inset 0 0 0 1.5px #6d62a0}
+.btn.ghost{color:var(--on);box-shadow:inset 0 0 0 1.5px #9084bf}
 .btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--sig)}
 .btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--sig);outline-offset:3px}
 .links .btn{min-height:42px;font-size:15px;color:#10202a}
@@ -164,7 +165,7 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-
 .scene{margin-top:clamp(24px,3vw,40px);aspect-ratio:2/1;max-height:620px;width:100%}
 .scene svg{display:block;width:100%;height:100%}
 .lbl{font:600 15px Inter,sans-serif;fill:#fff;paint-order:stroke;stroke:#1d1834;stroke-width:5px}
-.flow{stroke-dasharray:10 14;animation:run 2.4s linear infinite}
+.flow{stroke-dasharray:10 14;animation:run 2.4s linear 2}
 @keyframes run{to{stroke-dashoffset:-48}}
 @media (prefers-reduced-motion:reduce){.flow{animation:none}html{scroll-behavior:auto}}
 .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 56px;align-items:end;margin-bottom:40px}
@@ -224,14 +225,19 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-
 .questions summary{cursor:pointer;padding:14px 0;font-weight:600}
 .questions p{max-width:75ch;padding:0 0 18px;color:var(--mute)}
 form{background:var(--dusk2);border-radius:20px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.f{display:grid;gap:6px}
+.f{display:grid;align-content:start;gap:6px}
 .f.full{grid-column:1/-1}
 label,legend{font-size:15px;font-weight:500;color:#e3def3}
-input,textarea{font:16px Inter,sans-serif;color:#fff;background:#221c3d;border:1.5px solid #5a5088;border-radius:10px;padding:11px 12px;min-height:46px;width:100%}
+input,textarea{font:16px Inter,sans-serif;color:#fff;background:#221c3d;border:1.5px solid #9084bf;border-radius:10px;padding:11px 12px;min-height:46px;width:100%}
+input::placeholder,textarea::placeholder{color:#a99bd7;opacity:1}
+.guide:focus-visible,.towns a:focus-visible,.questions summary:focus-visible,#gallery :focus-visible{outline:3px solid var(--link);outline-offset:3px}
+.field-error{color:#ffd1c4;font-size:15px}
+input[aria-invalid=true]{border-color:#ffd1c4}
+.msg:focus{outline:3px solid var(--sig);outline-offset:3px}
 textarea{min-height:110px;resize:vertical}
 fieldset{border:0;margin:0;padding:0;grid-column:1/-1}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.chips label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;background:#221c3d;border:1.5px solid #5a5088;cursor:pointer;font-weight:500}
+.chips label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;background:#221c3d;border:1.5px solid #9084bf;cursor:pointer;font-weight:500}
 .chips input{width:18px;height:18px;min-height:0;accent-color:var(--sig);margin:0}
 .chips label:has(input:checked){border-color:var(--sig)}
 form .btn{grid-column:1/-1;justify-self:start}
@@ -253,10 +259,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:
 </head>
 <body data-page="home">
 
+<a class="skip-link" href="#main">Skip to main content</a>
 <nav aria-label="Main">
   <a class="brand" href="#top" aria-label="Cadence Home Technology home">
     <svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><path d="M35.49 14.36A15 15 0 1 0 35.49 33.64" fill="none" stroke="#4fd6c8" stroke-width="6" stroke-linecap="round"/><circle cx="36" cy="24" r="3.4" fill="#f7c9a6"/></svg>
-    <span class="wm"><b>CADENCE</b><span>HOME TECHNOLOGY</span></span>
+    <span class="wm"><b>CADENCE</b> <span>HOME TECHNOLOGY</span></span>
   </a>
   <div class="links">
     <a href="#gallery">Gallery</a>
@@ -281,6 +288,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:
   </div>
 </nav>
 
+<main id="main" tabindex="-1">
 <header class="band dusk hero" id="top">
   <div class="wrap">
     <div class="hero-top">
@@ -372,16 +380,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:
       <h2>Every room, working as one system.</h2>
       <p class="lead">A dedicated theater, speakers that disappear into walls and ceilings, and music that follows you out to the patio.</p>
     </div>
-    <video class="film" id="film" width="1280" height="720" poster="img/gallery-theater.jpg" muted loop playsinline controls preload="none" aria-label="Silent 16-second tour: the theater, in-wall and ceiling speakers, the living room TV and the patio.">
+    <video class="film" id="film" width="1280" height="720" poster="img/gallery-theater.jpg" muted loop playsinline controls preload="none" aria-label="Silent 16-second home technology tour" aria-describedby="tour-description">
       <source src="video/cadence-gallery.mp4" type="video/mp4">
     </video>
+    <p id="tour-description" class="fine">The silent tour opens with the Cadence logo on a theater screen and a ceiling-mounted projector. Circles highlight speakers in the wall and ceiling. A TV on a slatted wall shows the same mountain scene as the theater. The tour ends on the covered patio, followed by the Cadence logo and the words “Networks · Audio · Theaters.”</p>
     <div class="shots">
       <figure><img src="img/gallery-projector.jpg" width="960" height="720" loading="lazy" alt="Black projector mounted to the ceiling with its lens lit"><figcaption><b>Theater</b>Ceiling-mounted projector</figcaption></figure>
       <figure><img src="img/gallery-kitchen.webp" width="1448" height="1086" loading="lazy" alt="Two flush-mounted ceiling speakers above a kitchen with oak cabinets and a patio view"><figcaption><b>Kitchen</b>In-ceiling speakers for whole-home audio</figcaption></figure>
       <figure><img src="img/gallery-tv.jpg" width="960" height="720" loading="lazy" alt="Large TV mounted flat on a dark slatted wall"><figcaption><b>Living room</b>TV mounted on a slatted feature wall</figcaption></figure>
       <figure><img src="img/gallery-patio.jpg" width="960" height="720" loading="lazy" alt="Covered patio ceiling with a large fan and flush round speakers"><figcaption><b>Patio</b>Speakers set flush in the ceiling</figcaption></figure>
     </div>
-    <p class="fine">Screen images are simulated.</p>
+    <p class="fine">The gallery includes illustrative images. Screen images are simulated.</p>
   </div>
 </section>
 
@@ -520,12 +529,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:
     <div>
       <h2>Book a free walkthrough.</h2>
       <p class="lead">Tell us a little about your home and what you want it to do. We'll reply to set up a walkthrough.</p>
-      <p class="mail">Prefer to call or email? <a href="tel:+18329872187">(832) 987-2187</a> · <a href="mailto:hello@cadencehometech.com">hello@cadencehometech.com</a></p>
+      <p class="mail">Need help with the form? You can also call or email. <a href="tel:+18329872187">(832) 987-2187</a> · <a href="mailto:hello@cadencehometech.com">hello@cadencehometech.com</a></p>
     </div>
     <noscript><p>Please call or email us using the links above to request a walkthrough.</p><style>#f{display:none}</style></noscript>
     <form id="f" method="post" action="/api/contact" novalidate>
-      <div class="f"><label for="nm">Name</label><input id="nm" name="name" maxlength="100" autocomplete="name" required></div>
-      <div class="f"><label for="em">Email</label><input id="em" name="email" maxlength="200" type="email" autocomplete="email" required></div>
+      <div class="f"><label for="nm">Name (required)</label><input id="nm" name="name" maxlength="100" autocomplete="name" required><span class="field-error" id="nm-error" hidden></span></div>
+      <div class="f"><label for="em">Email (required)</label><input id="em" name="email" maxlength="200" type="email" autocomplete="email" required><span class="field-error" id="em-error" hidden></span></div>
       <div class="f"><label for="ph">Phone</label><input id="ph" name="phone" maxlength="40" type="tel" autocomplete="tel"></div>
       <div class="f"><label for="hd">Neighborhood</label><input id="hd" name="neighborhood" maxlength="120" placeholder="e.g. Bridgeland, Parkland Village"></div>
       <fieldset><legend>Interested in</legend>
@@ -542,16 +551,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:
       <div class="f full"><label for="ms">Anything else?</label><textarea id="ms" name="message" maxlength="4000" placeholder="New build or existing home, rooms you're thinking about, timing"></textarea></div>
       <p class="notice">We’ll use your details to respond and plan your walkthrough. Please leave out passwords, access codes and payment details. Read our <a href="/privacy.html" target="_blank" rel="noopener">privacy policy</a> and <a href="/terms.html" target="_blank" rel="noopener">website terms</a>.</p>
       <button class="btn pri" type="submit" disabled>Request a walkthrough</button>
-      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      <p class="msg" id="msg" tabindex="-1" role="status" aria-live="polite"></p>
     </form>
   </div>
 </section>
 
+</main>
 <footer>
   <div class="wrap">
     <span>© <span id="yr">2026</span> Cadence Home Technology, a DBA of ILO Innovations LLC</span>
     <span><a href="/bridgeland">Services in Bridgeland</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Website terms</a></span>
-    <span>Cypress, Bridgeland, Hockley and northwest Houston · <a href="tel:+18329872187" style="color:#4fd6c8">(832) 987-2187</a> · <a href="mailto:hello@cadencehometech.com" style="color:#4fd6c8">hello@cadencehometech.com</a></span>
+    <span>Cypress, Bridgeland, Hockley and northwest Houston · Questions or accessibility help? <a href="tel:+18329872187" style="color:#4fd6c8">(832) 987-2187</a> · <a href="mailto:hello@cadencehometech.com" style="color:#4fd6c8">hello@cadencehometech.com</a></span>
   </div>
 </footer>
 
