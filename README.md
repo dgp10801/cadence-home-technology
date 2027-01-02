@@ -132,3 +132,12 @@ Use `?src=gbp` for the Business Profile. Other examples include
 `?utm_source=facebook&utm_medium=social&utm_campaign=launch`. Extend the fixed lists in
 `attribution()` for new campaigns. Do not use customer data in tags. Page URLs are canonical,
 referrers are restricted to known origins and unrecognized campaign names are omitted.
+
+## Accessibility release checks
+
+Use [WCAG 2.2 AA](https://www.w3.org/TR/WCAG22/) as the engineering target. Passing automated checks covers only part of it.
+
+- With a fresh browser profile, tab forward and backward from the skip link through the menu, gallery, form and footer. Leave the analytics notice open. Check phone and desktop widths, 200% and 400% zoom, increased text spacing, forced colors and reduced motion. Ensure the focused control remains visible.
+- Try both analytics choices, change them in the footer and check focus returns there. The notice only runs on the canonical origin. The isolated browser suite simulates this origin and intercepts requests. On Azure preview, expect no Google tag or notice.
+- In NVDA on Windows and VoiceOver on iPhone, check the skip link, headings, form labels, errors, retained entries on failure and confirmation using a mocked contact endpoint. Verify the brand link by voice. Record browser, device, result and any remaining barriers.
+- Before release, check the preview and obtain production approval. After deployment, recheck all eight routes, the notice, privacy signals and the contact links. Use an empty form for client validation. An actual mail submission needs separate authorization.

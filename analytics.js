@@ -155,11 +155,11 @@
   const panel = document.createElement('aside');
   panel.id = 'analytics-choice';
   panel.setAttribute('aria-labelledby','analytics-title');
-  panel.innerHTML = `<strong id="analytics-title">Optional analytics cookies</strong>
+  panel.innerHTML = `<section><strong id="analytics-title">Optional analytics cookies</strong>
     <p>May we use Google Analytics to see how visitors find us and request walkthroughs?
-    <a href="/privacy.html" target="_blank" rel="noopener">Privacy policy</a></p>
+    <a href="/privacy.html" target="_blank" rel="noopener">Privacy policy</a></p></section>
     <div><button type="button">Decline</button><button type="button">Allow</button></div>`;
-  document.body.append(panel);
+  document.querySelector('nav').before(panel);
   const [decline, allow] = panel.querySelectorAll('button');
   function sync() {
     const choice = preference();
@@ -169,10 +169,17 @@
   }
   let openedBySettings = false;
   function choose(value) {
-    try { localStorage.setItem(key, JSON.stringify({allow:value, until:Date.now() + lifetime * 1000})); }
-    catch { disable(); panel.hidden = true; return; }
-    sync();
-    if (openedBySettings) settings.focus({ preventScroll:true });
+    try {
+      localStorage.setItem(key, JSON.stringify({allow:value, until:Date.now() + lifetime * 1000}));
+      sync();
+    } catch {
+      // Never enable tracking without a saved opt-in, even if an older choice exists.
+      try { localStorage.removeItem(key); } catch {}
+      disable();
+      panel.hidden = true;
+    }
+    if (openedBySettings) settings.focus();
+    else document.querySelector('.brand').focus();
     openedBySettings = false;
   }
   settings.onclick = () => {

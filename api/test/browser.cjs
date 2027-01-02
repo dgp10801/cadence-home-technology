@@ -32,6 +32,12 @@ const {chromium}=require('playwright-core'),fs=require('node:fs'),assert=require
   for(const [path] of pages){
     await page.goto('https://preview.invalid'+path+'?src=gbp&private=excluded');
     assert.equal(await page.locator('h1').count(),1);
+    assert.equal(await page.locator('main h1').count(),1);
+    await page.keyboard.press('Tab');
+    assert.ok(await page.locator('.skip-link:focus').count(),path);
+    await page.keyboard.press('Enter');
+    await page.waitForSelector('main:focus');
+    assert.equal(await page.getByRole('link',{name:'Cadence Home Technology home',exact:true}).count(),1);
     assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://cadencehometech.com'+path);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,path);
     assert.equal(await page.evaluate(()=>document.cookie+localStorage.length+sessionStorage.length),'00');
@@ -45,12 +51,30 @@ const {chromium}=require('playwright-core'),fs=require('node:fs'),assert=require
     }
   });
   await page.locator('.ctas .pri').click();
+  const focused = () => page.evaluate(()=>document.activeElement.id);
+  const submit = page.locator('[type=submit]');
+  await submit.click();
+  assert.equal(await focused(),'nm');
+  for (const id of ['nm','em']) {
+    const field=page.locator('#'+id);
+    assert.ok(await field.evaluate(e=>e.required && e.labels[0].textContent.includes('(required)')));
+    assert.equal(await field.getAttribute('aria-invalid'),'true');
+    assert.equal(await field.getAttribute('aria-describedby'),id+'-error');
+    assert.ok(await page.locator('#'+id+'-error').isVisible());
+  }
   await page.locator('#nm').fill('Test');
+  await page.locator('#em').fill('invalid');
+  await submit.click();
+  assert.equal(await focused(),'em');
+  assert.equal(await page.locator('[aria-invalid=true]').count(),1);
+  assert.equal(posts.length,0);
   await page.locator('#em').fill('test@example.invalid');
+  assert.equal(await page.locator('[aria-invalid], #f [aria-describedby], .field-error:visible').count(),0);
   await page.getByLabel('Whole-home audio',{exact:true}).check();
   await page.locator('#ms').fill('Test only');
   await page.locator('[type=submit]').click();
   await page.waitForFunction(()=>document.querySelector('#msg').textContent.includes('confirm'));
+  assert.equal(await focused(),'msg');
   assert.equal(await page.locator('#ms').inputValue(),'Test only');
   await page.locator('[type=submit]').click();
   await page.waitForURL('https://preview.invalid/thank-you');
